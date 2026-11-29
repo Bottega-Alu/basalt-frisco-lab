@@ -107,6 +107,30 @@ struct Run {
                         (long long) (pos0 + rows - 1), rows, max_abs, min_cos, ok ? "" : "  FAIL");
         return ok;
     }
+
+    // a decode window (rows <= 8): attention_split (its position from the device, as a captured graph runs it) against
+    // attention_simple
+    bool compare_split(int rows, int64_t pos0, float* part, int64_t* pos_dev) {
+        ck(cudaMemcpy(pos_dev, &pos0, 8, cudaMemcpyHostToDevice), "pos");
+        ops::attention_simple(q, kc, vc, rows, NH, g.kvh, g.hd, pos0, g.window, g.ring, o_ref, nullptr);
+        ops::attention_split(q, kc, vc, rows, NH, g.kvh, g.hd, -1, g.window, g.ring, o_new, part, nullptr, pos_dev);
+        ck(cudaDeviceSynchronize(), "decode");
+        const size_t n = (size_t) rows * NH * g.hd;
+        std::vector<float> a(n), b(n);
+        ck(cudaMemcpy(a.data(), o_ref, n * 4, cudaMemcpyDeviceToHost), "down");
+        ck(cudaMemcpy(b.data(), o_new, n * 4, cudaMemcpyDeviceToHost), "down");
+        double max_abs = 0;
+        bool finite = true;
+        for (size_t i = 0; i < n; ++i) {
+            if (!std::isfinite(b[i])) finite = false;
+            max_abs = std::max(max_abs, (double) std::fabs(a[i] - b[i]));
+        }
+        // the same products in fp32, only the softmax's sums regrouped: a few ulps of the output's scale
+        const bool ok = finite && max_abs <= 1e-4;
+        std::printf("%-6s decode pos %6lld (%d rows): split vs simple max|d| %.3e%s\n", g.name, (long long) pos0, rows, max_abs,
+                    ok ? "" : "  FAIL");
+        return ok;
+    }
 };
 
 double time_ms(auto&& f, int reps) {
@@ -157,6 +181,38 @@ int main(int argc, char** argv) {
             pos += rows;
         }
     }
+    // decode windows (1 and 8 rows) at the splits' edges (64 positions a split at least, 32 splits), the window's and the
+    // ring's, and deep into a long context
+    float* part = nullptr;
+    int64_t* pos_dev = nullptr;
+    ck(cudaMalloc(&part, ops::attention_split_floats(8, NH, 512) * 4), "part");
+    ck(cudaMalloc(&pos_dev, 8), "pos_dev");
+    for (const Geo& g : geos) {
+        Run run(g, total + 16);
+        int64_t pos = 0;
+        const int64_t targets[] = {0, 1, 63, 64, 65, 1023, 1024, 1025, 1535, 1536, 2047, 2049, 4096, 8191, 13000, 15990};
+        int i = 0;
+        for (int64_t t : targets) {
+            while (pos < t) {                           // the context up to t, in prompt steps
+                const int rows = (int) std::min<int64_t>(STEP, t - pos);
+                run.feed(rows, pos);
+                pos += rows;
+            }
+            const int rows = (i++ & 1) ? 8 : 1;
+            run.feed(rows, pos);
+            ok = run.compare_split(rows, pos, part, pos_dev) && ok;
+            pos += rows;
+        }
+        if (bench) {
+            const int64_t p = pos - 1;
+            ck(cudaMemcpy(pos_dev, &p, 8, cudaMemcpyHostToDevice), "pos");
+            const double a = time_ms([&] { ops::attention_simple(run.q, run.kc, run.vc, 1, NH, g.kvh, g.hd, p, g.window, g.ring, run.o_ref, nullptr); }, 50);
+            const double b = time_ms([&] { ops::attention_split(run.q, run.kc, run.vc, 1, NH, g.kvh, g.hd, p, g.window, g.ring, run.o_new, part, nullptr); }, 50);
+            std::printf("bench %-6s 1 row at %lld: simple %.4f ms, split %.4f ms (x%.1f)\n", g.name, (long long) p, a, b, a / b);
+        }
+    }
+    cudaFree(part);
+    cudaFree(pos_dev);
     std::puts(ok ? "gemma4_attn_parity: OK" : "gemma4_attn_parity: FAIL");
     return ok ? 0 : 1;
 }

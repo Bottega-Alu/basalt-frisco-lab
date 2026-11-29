@@ -95,6 +95,12 @@ public:
         h2_ = (float*) alloc((size_t) R * D * 4, ok);
         q_ = (float*) alloc((size_t) R * qmax * 4, ok);
         att_ = (float*) alloc((size_t) R * qmax * 4, ok);
+        // the decode attention's split partials (ops::attention_split); GEMMA4_SPLIT=0 runs the one-block-per-head kernel
+        const char* se = std::getenv("GEMMA4_SPLIT");
+        if (!se || std::strcmp(se, "0") != 0)
+            split_ = (float*) alloc(ops::attention_split_floats(std::min(kMaxRows, ops::kSplitRows), H, g_.hd_full) * 4, ok);
+        else
+            basalt::log::info("basalt gemma4", "GEMMA4_SPLIT=0: decode attention runs a block per head");
         k_ = (float*) alloc((size_t) R * kvmax * 4, ok);
         v_ = (float*) alloc((size_t) R * kvmax * 4, ok);
         fg_ = (float*) alloc((size_t) R * g_.n_ff * 4, ok);
@@ -453,7 +459,7 @@ private:
             ops::head_norm_rope(k_, f32(l, "attn_k_norm.weight"), n, kvh, hd, kw, pos0, base, swa ? nullptr : ff, eps, stream_, pd);
             ops::kv_write(k_, v_, n, kvh, hd, pos0, swa ? ring_ : 0, kc_[(size_t) l], vc_[(size_t) l], stream_, pd);
             ops::attention(q_, kc_[(size_t) l], vc_[(size_t) l], n, H, kvh, hd, pos0, swa ? g_.window : 0, swa ? ring_ : 0, att_,
-                           stream_, pd);
+                           stream_, pd, split_);
             quant(att_, qw, n);
             mm(q8(l, "attn_output.weight"), tmp_, qw, D, n);
             ops::norm_add(x_, tmp_, f32(l, "post_attention_norm.weight"), n, D, eps, nullptr, stream_);
@@ -755,6 +761,7 @@ private:
     const Geometry& g_;
     cudaStream_t stream_ = nullptr;
     std::vector<void*> bufs_, pinned_;
+    float* split_ = nullptr;   // ops::attention_split's partials; null: GEMMA4_SPLIT=0
     float *x_ = nullptr, *xn_ = nullptr, *tmp_ = nullptr, *h1_ = nullptr, *h2_ = nullptr, *q_ = nullptr, *att_ = nullptr, *k_ = nullptr,
           *v_ = nullptr, *fg_ = nullptr, *fu_ = nullptr, *rw_ = nullptr, *eo_ = nullptr, *logits_ = nullptr, *lp_ = nullptr;
     void *xq_ = nullptr, *xq2_ = nullptr, *escratch_ = nullptr;

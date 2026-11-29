@@ -122,20 +122,39 @@ __global__ void kv_write_kernel(const float* __restrict__ k, const float* __rest
     }
 }
 
-// A block per (head, row), 8 warps over the positions, each with an online softmax; lane l holds values l, l + 32, ...
+// A block per (head, row, split), 8 warps over the split's positions, each with an online softmax; lane l holds values
+// l, l + 32, ...  Without `part` (gridDim.z 1) the block takes every position the row sees and writes the normalised
+// output; with it, split s takes the s-th run of max(kSplitMin, ceil(n / gridDim.z)) of the row's n positions (the split
+// is sized on the device: a captured decode graph runs at any position) and writes its partial {o (unnormalised, at its
+// own max), m, l} to part[((r * n_head + h) * gridDim.z + s) * (HD + 2)], for attention_combine_kernel.
+constexpr int kSplits = 32;      // the decode splits: 16 heads x 32 = 512 blocks, ~6 per SM on an 84-SM card
+constexpr int kSplitMin = 64;    // positions a split takes at least (8 a warp): a short context runs on few splits
 template<int HD>
 __global__ void __launch_bounds__(kBlock) attention_kernel(const float* __restrict__ q, const __half* __restrict__ kc,
                                                           const __half* __restrict__ vc, int n_head, int kvh, int64_t pos0,
                                                           int window, int ring, float* __restrict__ out,
-                                                          const int64_t* __restrict__ pos_dev) {
+                                                          const int64_t* __restrict__ pos_dev, float* __restrict__ part) {
     constexpr int V = HD / 32;
     if (pos_dev) pos0 = *pos_dev;
     __shared__ float sm[kWarps], sl[kWarps];
     __shared__ float sacc[kWarps][HD];
     const int h = blockIdx.x, r = blockIdx.y, lane = threadIdx.x & 31, warp = threadIdx.x >> 5;
     const int kh = h / (n_head / kvh);
-    const int64_t p = pos0 + r;
-    const int64_t lo = window > 0 ? (p - window + 1 > 0 ? p - window + 1 : 0) : 0;
+    int64_t p = pos0 + r;
+    int64_t lo = window > 0 ? (p - window + 1 > 0 ? p - window + 1 : 0) : 0;
+    float* pp = nullptr;
+    if (part) {
+        const int64_t n = p - lo + 1, ns = gridDim.z;
+        const int64_t even = (n + ns - 1) / ns, chunk = even > kSplitMin ? even : kSplitMin;
+        pp = part + (((size_t) r * n_head + h) * ns + blockIdx.z) * (HD + 2);
+        const int64_t b = lo + (int64_t) blockIdx.z * chunk;
+        if (b > p) {                                     // past the row's positions: an empty partial
+            if (threadIdx.x == 0) pp[HD] = -INFINITY, pp[HD + 1] = 0.f;
+            return;
+        }
+        lo = b;
+        if (b + chunk - 1 < p) p = b + chunk - 1;
+    }
     const float* qr = q + ((size_t) r * n_head + h) * HD;
     float qv[V], acc[V];
 #pragma unroll
@@ -174,11 +193,49 @@ __global__ void __launch_bounds__(kBlock) attention_kernel(const float* __restri
         f[w] = sm[w] == -INFINITY ? 0.f : __expf(sm[w] - M);
         L += sl[w] * f[w];
     }
+    if (pp) {
+        for (int d = threadIdx.x; d < HD; d += kBlock) {
+            float s = 0.f;
+            for (int w = 0; w < kWarps; ++w) s += sacc[w][d] * f[w];
+            pp[d] = s;
+        }
+        if (threadIdx.x == 0) pp[HD] = M, pp[HD + 1] = L;
+        return;
+    }
     float* o = out + ((size_t) r * n_head + h) * HD;
     for (int d = threadIdx.x; d < HD; d += kBlock) {
         float s = 0.f;
         for (int w = 0; w < kWarps; ++w) s += sacc[w][d] * f[w];
         o[d] = s / L;
+    }
+}
+
+// A block per (head, row): the splits' partials of attention_kernel merged at their common max.
+template<int HD>
+__global__ void __launch_bounds__(kBlock) attention_combine_kernel(const float* __restrict__ part, int n_head, int ns,
+                                                                  float* __restrict__ out) {
+    __shared__ float wgt[kSplits];
+    __shared__ float inv_l;
+    const int h = blockIdx.x, r = blockIdx.y;
+    const float* pp = part + ((size_t) r * n_head + h) * ns * (HD + 2);
+    if (threadIdx.x < 32) {
+        const int s = threadIdx.x;
+        const float m = s < ns ? pp[(size_t) s * (HD + 2) + HD] : -INFINITY;
+        float M = m;
+        for (int o = 16; o > 0; o >>= 1) M = fmaxf(M, __shfl_xor_sync(0xffffffffu, M, o));
+        const float w = m == -INFINITY ? 0.f : __expf(m - M);   // an empty split weighs 0 and its o is never read
+        const float l = w == 0.f ? 0.f : w * pp[(size_t) s * (HD + 2) + HD + 1];
+        if (s < ns) wgt[s] = w;
+        const float L = warp_sum(l);
+        if (s == 0) inv_l = 1.f / L;
+    }
+    __syncthreads();
+    float* o = out + ((size_t) r * n_head + h) * HD;
+    for (int d = threadIdx.x; d < HD; d += kBlock) {
+        float acc = 0.f;
+        for (int s = 0; s < ns; ++s)
+            if (wgt[s] != 0.f) acc += wgt[s] * pp[(size_t) s * (HD + 2) + d];
+        o[d] = acc * inv_l;
     }
 }
 
@@ -299,9 +356,13 @@ void kv_write(const float* k, const float* v, int rows, int kvh, int hd, int64_t
 }
 
 void attention(const float* q, const uint16_t* kc, const uint16_t* vc, int rows, int n_head, int kvh, int hd, int64_t pos0,
-               int window, int ring, float* out, void* stream, const int64_t* pos_dev) {
+               int window, int ring, float* out, void* stream, const int64_t* pos_dev, float* split_part) {
     // the tiled kernel takes pos0 from the host: prompt chunks run eagerly (graphs capture only rows <= 8), so it is current
     if (rows > 8 && attention_tiled(q, kc, vc, rows, n_head, kvh, hd, pos0, window, ring, out, stream)) return;
+    if (split_part && rows <= kSplitRows) {
+        attention_split(q, kc, vc, rows, n_head, kvh, hd, pos0, window, ring, out, split_part, stream, pos_dev);
+        return;
+    }
     attention_simple(q, kc, vc, rows, n_head, kvh, hd, pos0, window, ring, out, stream, pos_dev);
 }
 
@@ -310,9 +371,24 @@ void attention_simple(const float* q, const uint16_t* kc, const uint16_t* vc, in
     const dim3 grid((unsigned) n_head, (unsigned) rows);
     cudaStream_t s = (cudaStream_t) stream;
     if (hd == 256)
-        attention_kernel<256><<<grid, kBlock, 0, s>>>(q, (const __half*) kc, (const __half*) vc, n_head, kvh, pos0, window, ring, out, pos_dev);
+        attention_kernel<256><<<grid, kBlock, 0, s>>>(q, (const __half*) kc, (const __half*) vc, n_head, kvh, pos0, window, ring, out, pos_dev, nullptr);
     else
-        attention_kernel<512><<<grid, kBlock, 0, s>>>(q, (const __half*) kc, (const __half*) vc, n_head, kvh, pos0, window, ring, out, pos_dev);
+        attention_kernel<512><<<grid, kBlock, 0, s>>>(q, (const __half*) kc, (const __half*) vc, n_head, kvh, pos0, window, ring, out, pos_dev, nullptr);
+}
+
+size_t attention_split_floats(int rows, int n_head, int hd) { return (size_t) rows * n_head * kSplits * (hd + 2); }
+
+void attention_split(const float* q, const uint16_t* kc, const uint16_t* vc, int rows, int n_head, int kvh, int hd,
+                     int64_t pos0, int window, int ring, float* out, float* part, void* stream, const int64_t* pos_dev) {
+    const dim3 grid((unsigned) n_head, (unsigned) rows, (unsigned) kSplits), comb((unsigned) n_head, (unsigned) rows);
+    cudaStream_t s = (cudaStream_t) stream;
+    if (hd == 256) {
+        attention_kernel<256><<<grid, kBlock, 0, s>>>(q, (const __half*) kc, (const __half*) vc, n_head, kvh, pos0, window, ring, out, pos_dev, part);
+        attention_combine_kernel<256><<<comb, kBlock, 0, s>>>(part, n_head, kSplits, out);
+    } else {
+        attention_kernel<512><<<grid, kBlock, 0, s>>>(q, (const __half*) kc, (const __half*) vc, n_head, kvh, pos0, window, ring, out, pos_dev, part);
+        attention_combine_kernel<512><<<comb, kBlock, 0, s>>>(part, n_head, kSplits, out);
+    }
 }
 
 void router_topk(const float* x, const float* scale, const float* w, int rows, int d, int n_expert, int k, float eps,

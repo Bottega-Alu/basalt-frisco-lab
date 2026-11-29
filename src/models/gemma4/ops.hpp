@@ -36,8 +36,18 @@ void kv_write(const float* k, const float* v, int rows, int kvh, int hd, int64_t
 
 /// out[r][h] = softmax(q[r][h] . K) V over the cached positions row r sees (pos0 + r back to the window's start; window 0:
 /// position 0), scale 1. q and out are [rows][n_head*hd]; head h reads K/V head h / (n_head / kvh). hd <= 512.
+/// `split_part` (attention_split_floats(rows, n_head, the widest hd) floats, or null): rows <= kSplitRows run
+/// attention_split on it.
 void attention(const float* q, const uint16_t* kc, const uint16_t* vc, int rows, int n_head, int kvh, int hd, int64_t pos0,
-               int window, int ring, float* out, void* stream, const int64_t* pos_dev = nullptr);
+               int window, int ring, float* out, void* stream, const int64_t* pos_dev = nullptr, float* split_part = nullptr);
+
+/// The decode attention (rows <= kSplitRows): attention_simple's block split over the positions too (32 splits of at
+/// least 64 positions, sized on the device), each writing a partial {o, max, sum} to `part`, then a merge per (head, row).
+/// The same positions and per-position arithmetic as attention_simple; the splits only regroup the softmax's sums.
+constexpr int kSplitRows = 8;
+size_t attention_split_floats(int rows, int n_head, int hd);
+void attention_split(const float* q, const uint16_t* kc, const uint16_t* vc, int rows, int n_head, int kvh, int hd,
+                     int64_t pos0, int window, int ring, float* out, float* part, void* stream, const int64_t* pos_dev = nullptr);
 
 /// attention by kernel: `attention_simple` is a block per (head, row) with CUDA-core dot products (any hd <= 512; what
 /// attention runs for a decode window of rows <= 8); `attention_tiled` is the prompt kernel (attn.cu: query tiles, fp16
