@@ -1,0 +1,5 @@
+basalt-probe: starting the engine
+basalt-probe: loading 17.0 GiB
+basalt-probe: loading weights 17.0 / 17.0 GiB done (4 s)
+basalt-probe: engine ready in 6 s
+basalt-probe: error: PROBE rates failed: ERR PROBE: this model has no probe

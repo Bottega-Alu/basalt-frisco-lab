@@ -1,0 +1,18 @@
+{
+  "file": "models\\Qwen3-Coder-30B-A3B-Instruct-NVFP4.basalt",
+  "bytes": 18006118230,
+  "sha256": "8f946d123186a058857e87924b05d7a283281d84753ba80c6558bc38810a52e0",
+  "sections": {
+    "tokenizer/chat_template.jinja": true,
+    "tokenizer/merges.txt": true,
+    "tokenizer/token_type.json": true,
+    "tokenizer/tokenizer.json": true,
+    "tokenizer/vocab.json": true,
+    "gguf": true,
+    "experts.layout": true,
+    "experts": true,
+    "meta": true
+  },
+  "architecture": "qwen3_moe",
+  "source_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+}

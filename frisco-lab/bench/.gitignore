@@ -1,0 +1,2 @@
+# bench logs are the sources the README cites: keep them (the repo root ignores *.log)
+!*.log

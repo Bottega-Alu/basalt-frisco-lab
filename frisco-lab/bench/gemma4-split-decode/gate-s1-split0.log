@@ -1,0 +1,18 @@
+READY 4096 stop | INFO quant=NVFP4 gpus=0000:01:00.0 expert_slots=3090 kv_mib=380
+
+[conv] prompt 39 tok; libero: 199 tok in 2.0 s (98.3 tok/s incl. prompt), uguali al riferimento per 6/199  | DONE 199 39 127.2 1884.9 length 0 0 0 47440 47760 0 0 0.0 39 0 199
+   motore: 'Ciao! Ecco una spiegazione rapida e semplice:\n\nLo **Stretto di Hormuz** è un passaggio d\'acqua strettissimo (un "collo di bottiglia" naturale) situato tra l\'Oman e l\'Iran, che collega il Golfo Persico al Golfo di Oman e all\'Oceano Indiano.\n\n**Perché è fondamentale per il petrolio?**\nÈ la via maritti'
+   rif.  : 'Ciao! Ecco una spiegazione semplice e veloce:\n\n**Cos\'è:** Lo Stretto di Hormuz è un passaggio d\'acqua strettissimo (un "collo di bottiglia" naturale) situato tra l\'Oman e l\'Iran, che collega il Golfo Persico al Golfo di Oman e all\'Oceano Indiano.\n\n**Perché conta per il petrolio:** È la via marittima'
+   teacher forcing su 100 posizioni: top-1 96.0 %, rif. nel top-5 100.0 %, logprob mediana del token rif. -0.000
+
+[struct] prompt 35 tok; libero: 129 tok in 1.2 s (103.4 tok/s incl. prompt), uguali al riferimento per 18/129  | DONE 129 35 53.0 1184.9 stop 0 0 0 30698 30960 0 0 0.0 35 0 129
+   motore: '```python\ndef sieve_of_eratosthenes(n):\n    if n <= 2:\n        return []\n    \n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    r'
+   rif.  : '```python\ndef sieve_of_eratosthenes(n):\n    if n < 2:\n        return []\n    \n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    re'
+   teacher forcing su 65 posizioni: top-1 98.5 %, rif. nel top-5 100.0 %, logprob mediana del token rif. 0.000
+
+[prose] prompt 29 tok; libero: 168 tok in 1.6 s (104.7 tok/s incl. prompt), uguali al riferimento per 7/168  | DONE 168 29 38.6 1564.6 length 0 0 0 39959 40320 0 0 0.0 29 0 168
+   motore: 'The Atlantic did not merely strike the cliffs; it attempted to swallow them whole. Inside the lantern room, the wind shrieked with a predatory hunger, a high-pitched keening that vibrated through the thick, salt-crusted glass and settled deep in Elias’s marrow. Every few seconds, a rogue swell would'
+   rif.  : 'The Atlantic did not merely strike the tower; it attempted to dismantle it. Each wave arrived like a siege engine, a mountain of black, churning brine that slammed against the granite base with a force that vibrated upward through the very marrow of Elias’s bones. High above the chaos, within the gl'
+   teacher forcing su 84 posizioni: top-1 94.0 %, rif. nel top-5 100.0 %, logprob mediana del token rif. -0.025
+
+GATE OK

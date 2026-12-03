@@ -1,0 +1,28 @@
+{
+  "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+  "template_parity": true,
+  "typed_tool_roundtrip": true,
+  "tokenizer_fixtures": {
+    "chat_tool": {
+      "existing_qwen35": true,
+      "candidate_regex_nfc": true
+    },
+    "unicode": {
+      "existing_qwen35": false,
+      "candidate_regex_nfc": true
+    },
+    "combining": {
+      "existing_qwen35": true,
+      "candidate_regex_nfc": true
+    },
+    "source": {
+      "existing_qwen35": true,
+      "candidate_regex_nfc": true
+    },
+    "special": {
+      "existing_qwen35": true,
+      "candidate_regex_nfc": true
+    }
+  },
+  "kv_elements_per_token": 49152
+}

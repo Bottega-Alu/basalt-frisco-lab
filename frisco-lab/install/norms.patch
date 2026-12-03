@@ -1,0 +1,349 @@
+diff --git a/serve/api/openai.py b/serve/api/openai.py
+index 600302d..736e613 100644
+--- a/serve/api/openai.py
++++ b/serve/api/openai.py
+@@ -7,6 +7,7 @@ import uuid
+ 
+ from serve.api.logprobs import REQUEST_KEY as LOGPROBS_KEY, logprobs_part
+ from serve.frontend import Event
++from serve.norms import SUMMARY_KEY, summary
+ from serve.service import Service
+ 
+ 
+@@ -117,6 +118,9 @@ def openai_chunks(svc: Service, req: dict, ids, thinking, tools, max_new, cancel
+                              "prompt_tokens_details": {"cached_tokens": min(x.get("reused") or 0, len(ids))}}
+             if x.get("timings"):
+                 last["timings"] = x["timings"]          # llama.cpp's field: the speed its clients show
++                if req.get(SUMMARY_KEY):                # the client asked for the short form
++                    last["timings"] = summary(x["timings"])
++                    last["usage"].pop("prompt_tokens_details", None)
+             yield last
+ 
+ 
+diff --git a/serve/handler.py b/serve/handler.py
+index f0a1644..c6051ea 100644
+--- a/serve/handler.py
++++ b/serve/handler.py
+@@ -29,6 +29,7 @@ from serve.api.logprobs import REQUEST_KEY as LOGPROBS_KEY, checked as checked_l
+ from serve.config import PENALTY_WINDOW_MAX, _num, checked_sampling
+ from serve.frontend import anthropic_to_messages, forced_call, openai_to_messages
+ from serve.api.openai import checked_return_progress, openai_chunks, openai_collect
++from serve.norms import SUMMARY_KEY
+ from serve.api.responses import ResponsesError
+ from serve.prompt import CTX_SLACK, PromptText, primed
+ from serve.security import host_allowed, host_names_for, key_matches, origin_allowed, peer_of, remote_reason
+@@ -884,6 +885,8 @@ def make_handler(target: Service | Router):
+                                                  image_access=self._image_access())
+             _debug_req("openai", req, messages, tools, max_new, thinking, len(ids))
+             cancel = self._client_cancel()
++            # X-Basalt-Timings: summary (a client's connection header, e.g. Open WebUI's): four short lines, not the table
++            req[SUMMARY_KEY] = (self.headers.get("X-Basalt-Timings") or "").strip().lower() == "summary"
+             chunks = primed(self.svc.monitor.capture(
+                 openai_chunks(self.svc, req, ids, thinking, tools, max_new, cancel, force=force,
+                               session=self._session_id(req), live=self.live), "openai"), ids)
+diff --git b/serve/norms.py b/serve/norms.py
+new file mode 100644
+index 0000000..0e9d89c
+--- /dev/null
++++ b/serve/norms.py
+@@ -0,0 +1,164 @@
++"""Is a request's speed normal for its model? Each finished request is compared with a reference and the verdict
++rides in its `timings`, next to the context it used (Open WebUI shows `usage` + `timings` under each answer).
++
++Reference, in this order:
++  1. history: the median of the model's last HISTORY_N requests (decode: one bucket; prefill: by prompt size,
++     a power-of-two bucket, because short prompts read slower) once it holds MIN_HISTORY samples;
++  2. bench: the figures `ops/bench/bench_api.py` wrote to basalt_norms.json (prefill only in the bench prompt's bucket);
++  3. none: "calibrating".
++History is kept on disk so a restart does not forget it."""
++from __future__ import annotations
++
++import json
++import math
++import os
++import statistics
++import threading
++import time
++from pathlib import Path
++
++from serve import ROOT
++
++BENCH_FILE = ROOT / "basalt_norms.json"                     # written by ops/bench/bench_api.py
++HISTORY_FILE = Path(os.environ.get("BASALT_NORMS_HISTORY") or Path.home() / ".cache" / "basalt" / "norms_history.json")
++HISTORY_N = 30          # samples kept per model and bucket
++MIN_HISTORY = 5         # samples before the history is the reference
++MIN_DECODE_TOKENS = 128  # shorter answers: decode rate is mostly noise
++MIN_PREFILL_TOKENS = 512
++SLOW = 0.85             # under 85 % of the reference: slow
++SAVE_EVERY_S = 30.0
++
++
++def _bucket(read: int) -> str:
++    return f"p{2 ** int(math.log2(read))}"
++
++
++def _rate(tokens: int, ms: float | None) -> float | None:
++    return round(tokens / (ms / 1000.0), 1) if tokens and ms and ms > 0 else None
++
++
++class Norms:
++    def __init__(self, bench_file: Path = BENCH_FILE, history_file: Path = HISTORY_FILE):
++        self.bench_file, self.history_file = Path(bench_file), Path(history_file)
++        self.lock = threading.Lock()
++        self.history: dict[str, dict[str, list[float]]] = self._read(self.history_file)
++        self.saved_at = 0.0
++        self.dirty = False
++
++    @staticmethod
++    def _read(path: Path) -> dict:
++        try:
++            data = json.loads(path.read_text(encoding="utf-8"))
++            return data if isinstance(data, dict) else {}
++        except (OSError, ValueError):
++            return {}
++
++    def _bench(self, model: str) -> dict:
++        b = self._read(self.bench_file).get(model)                # read each time: a new bench needs no restart
++        return b if isinstance(b, dict) else {}
++
++    def _reference(self, model: str, key: str, bench_value: float | None, bench_ok: bool) -> tuple[float | None, str]:
++        samples = self.history.get(model, {}).get(key) or []
++        if len(samples) >= MIN_HISTORY:
++            return statistics.median(samples), f"history n={len(samples)}"
++        if bench_value and bench_ok:
++            return float(bench_value), "bench"
++        return None, f"calibrating {len(samples)}/{MIN_HISTORY}"
++
++    def check(self, model: str, read: int, prompt_ms: float | None, generated: int, decode_ms: float | None,
++              context_window: int, context_used: int) -> dict:
++        """The fields to add to a request's timings; records the request into the history afterwards."""
++        out: dict = {}
++        if context_window:
++            out.update(context_window=context_window, context_used=context_used,
++                       context_free=max(0, context_window - context_used),
++                       context_used_pct=round(100.0 * context_used / context_window, 1))
++        decode, prefill = _rate(generated, decode_ms), _rate(read, prompt_ms)
++        verdicts = []
++        with self.lock:
++            bench = self._bench(model)
++            if decode is not None and generated >= MIN_DECODE_TOKENS:
++                ref, src = self._reference(model, "decode", bench.get("decode_tok_s"), True)
++                verdicts.append(self._compare(out, "decode", decode, ref, src))
++                self._add(model, "decode", decode)
++            if prefill is not None and read >= MIN_PREFILL_TOKENS:
++                key = _bucket(read)
++                bench_prompt = bench.get("prefill_prompt_tokens")
++                ref, src = self._reference(model, key, bench.get("prefill_tok_s"),
++                                           bool(bench_prompt) and _bucket(int(bench_prompt)) == key)
++                verdicts.append(self._compare(out, "prefill", prefill, ref, src))
++                self._add(model, key, prefill)
++            self._save()
++        slow = [v for v in verdicts if v and v.endswith("slow")]
++        known = [v for v in verdicts if v]
++        out["norm_check"] = ", ".join(slow) if slow else ("ok" if known else "n/a (too short or calibrating)")
++        return out
++
++    @staticmethod
++    def _compare(out: dict, name: str, value: float, ref: float | None, src: str) -> str | None:
++        out[f"{name}_norm_source"] = src
++        if ref is None:
++            return None
++        out[f"{name}_norm_tok_s"] = round(ref, 1)
++        out[f"{name}_vs_norm"] = f"{100.0 * (value / ref - 1):+.0f}%"
++        return f"{name} slow" if value < SLOW * ref else f"{name} ok"
++
++    def _add(self, model: str, key: str, value: float) -> None:
++        q = self.history.setdefault(model, {}).setdefault(key, [])
++        q.append(value)
++        del q[:-HISTORY_N]
++        self.dirty = True
++
++    def _save(self, force: bool = False) -> None:
++        if not self.dirty or (not force and time.time() - self.saved_at < SAVE_EVERY_S):
++            return
++        try:
++            self.history_file.parent.mkdir(parents=True, exist_ok=True)
++            tmp = self.history_file.with_suffix(".tmp")
++            tmp.write_text(json.dumps(self.history), encoding="utf-8")
++            os.replace(tmp, self.history_file)
++            self.saved_at, self.dirty = time.time(), False
++        except OSError as e:                                     # a stats file never fails a request
++            print(f"[server] warning: norms history not saved: {e}", flush=True)
++
++    def flush(self) -> None:
++        with self.lock:
++            self._save(force=True)
++
++
++NORMS = Norms()
++
++SUMMARY_KEY = "_timings_summary"   # request key set from the X-Basalt-Timings: summary header
++SLOWER = 0.75                      # under 75 % of the reference: red; between 75 and 85 %: yellow
++
++
++def _k(n: int) -> str:
++    return f"{n / 1000:.1f}k" if n >= 1000 else str(n)
++
++
++def summary(t: dict) -> dict:
++    """A request's timings as four short lines (Italian, for Open WebUI): a status light, decode speed, prompt read,
++    context. The light compares the slower of decode and prefill with the model's reference."""
++    ratios = [t[f] / t[r] for f, r in (("predicted_per_second", "decode_norm_tok_s"),
++                                       ("prompt_per_second", "prefill_norm_tok_s")) if t.get(f) and t.get(r)]
++    if ratios:
++        worst = min(ratios)
++        light = "🟢 normale" if worst >= SLOW else "🟡 un po' lento" if worst >= SLOWER else "🔴 lento"
++        if abs(worst - 1) >= 0.05:
++            light += f" ({100 * (worst - 1):+.0f}%)"
++    elif "calibrating" in f"{t.get('decode_norm_source', '')} {t.get('prefill_norm_source', '')}":
++        light = "⚪ in taratura"
++    else:
++        light = "⚪ troppo breve per giudicare"
++    out = {"stato": light}
++    if t.get("predicted_per_second"):
++        ref = t.get("decode_norm_tok_s")
++        out["velocità"] = f"{t['predicted_per_second']:.0f} tok/s" + (f" (norma {ref:.0f})" if ref else "")
++    prompt_n, cache_n, ms = int(t.get("prompt_n") or 0), int(t.get("cache_n") or 0), t.get("prompt_ms") or 0
++    read = f"{_k(prompt_n)} tok in {ms / 1000:.1f} s" if prompt_n else "tutto dalla cache"
++    if prompt_n and t.get("prompt_per_second"):
++        read += f" ({t['prompt_per_second']:.0f} tok/s)"
++    out["prompt"] = read + (f", {_k(cache_n)} in cache" if prompt_n and cache_n else "")
++    if t.get("context_window"):
++        out["contesto"] = f"{_k(t['context_used'])} / {_k(t['context_window'])} ({t['context_used_pct']:.0f}%)"
++    return out
+diff --git a/serve/service.py b/serve/service.py
+index f87a434..a9e3b93 100644
+--- a/serve/service.py
++++ b/serve/service.py
+@@ -28,6 +28,7 @@ from serve.api.grammar import grammar_spec, unenforced
+ from serve.config import more_samplers_on
+ from serve.api.logprobs import REQUEST_KEY as LOGPROBS_KEY, Channels as LogprobChannels, entry as logprob_entry
+ from serve.config import GRAMMAR_DEFAULT
++from serve.norms import NORMS
+ from serve.monitor import Monitor
+ 
+ 
+@@ -2012,6 +2013,10 @@ class Service:
+                             fresh = getattr(self.engine, "last", None)
+                             if fresh is not None and fresh is not before:      # a DONE line arrived for this request
+                                 timings = request_timings(seen, n, last)
++                                if timings:                    # context room and the speed against the model's norm
++                                    timings.update(NORMS.check(self.model, timings["prompt_n"], last.get("prompt_ms"),
++                                                               int(last.get("generated") or n), last.get("decode_ms"),
++                                                               self.engine.max_context or 0, seen + n))
+                                 self.last_timings = dict(timings, at=int(time.time())) if timings else None
+                             self.last_request_at = time.time()
+                             now = time.time()
+@@ -2283,6 +2288,10 @@ class Service:
+                             fresh = getattr(self.engine, "last", None)
+                             if fresh is not None and fresh is not before:
+                                 timings = request_timings(seen, n, last)
++                                if timings:                    # context room and the speed against the model's norm
++                                    timings.update(NORMS.check(self.model, timings["prompt_n"], last.get("prompt_ms"),
++                                                               int(last.get("generated") or n), last.get("decode_ms"),
++                                                               self.engine.max_context or 0, seen + n))
+                                 self.last_timings = dict(timings, at=int(time.time())) if timings else None
+                             self.last_request_at = time.time()
+                             now = time.time()
+diff --git a/serve/tests/__init__.py b/serve/tests/__init__.py
+index 0758022..54a63b8 100644
+--- a/serve/tests/__init__.py
++++ b/serve/tests/__init__.py
+@@ -1 +1,6 @@
+ """Tests for the server: python -m unittest discover -s serve/tests -t ."""
++import os
++import tempfile
++
++# the mock engine's requests must not land in the real speed history (serve/norms.py)
++os.environ.setdefault("BASALT_NORMS_HISTORY", os.path.join(tempfile.mkdtemp(prefix="basalt-norms-"), "history.json"))
+diff --git b/serve/tests/test_norms.py b/serve/tests/test_norms.py
+new file mode 100644
+index 0000000..91580b7
+--- /dev/null
++++ b/serve/tests/test_norms.py
+@@ -0,0 +1,85 @@
++import json
++import tempfile
++import unittest
++from pathlib import Path
++
++from serve.norms import MIN_HISTORY, Norms, summary
++
++
++def make(tmp_path, bench=None):
++    bf = tmp_path / "bench.json"
++    if bench is not None:
++        bf.write_text(json.dumps(bench), encoding="utf-8")
++    return Norms(bench_file=bf, history_file=tmp_path / "hist.json")
++
++
++class NormsTest(unittest.TestCase):
++    def setUp(self):
++        self._d = tempfile.TemporaryDirectory()
++        self.tmp = Path(self._d.name)
++
++    def tearDown(self):
++        self._d.cleanup()
++
++    def test_context_fields(self):
++        tmp_path = self.tmp
++        out = make(tmp_path).check("m", 100, 50.0, 10, 100.0, 32768, 8192)
++        assert out["context_window"] == 32768 and out["context_used"] == 8192 and out["context_free"] == 24576
++        assert out["context_used_pct"] == 25.0
++        assert out["norm_check"].startswith("n/a")                  # both too short to judge
++
++    def test_calibrating_then_history(self):
++        tmp_path = self.tmp
++        n = make(tmp_path)
++        first = n.check("m", 0, None, 400, 4000.0, 32768, 400)      # 100 tok/s
++        assert first["decode_norm_source"] == f"calibrating 0/{MIN_HISTORY}" and "decode_vs_norm" not in first
++        for _ in range(MIN_HISTORY - 1):
++            n.check("m", 0, None, 400, 4000.0, 32768, 400)
++        slow = n.check("m", 0, None, 400, 8000.0, 32768, 400)       # 50 tok/s against a 100 median
++        assert slow["decode_norm_source"] == f"history n={MIN_HISTORY}"
++        assert slow["decode_vs_norm"] == "-50%" and slow["norm_check"] == "decode slow"
++
++    def test_bench_fallback_and_prefill_bucket(self):
++        tmp_path = self.tmp
++        n = make(tmp_path, {"m": {"decode_tok_s": 100.0, "prefill_tok_s": 4000.0, "prefill_prompt_tokens": 12000}})
++        near = n.check("m", 10000, 2500.0, 400, 4000.0, 32768, 10400)   # 4000 tok/s in the bench prompt's bucket
++        assert near["prefill_norm_source"] == "bench" and near["prefill_vs_norm"] == "+0%"
++        assert near["decode_norm_source"] == "bench" and near["norm_check"] == "ok"
++        short = n.check("m", 1000, 1000.0, 400, 4000.0, 32768, 1400)    # 1000 tokens: another bucket, no bench figure
++        assert short["prefill_norm_source"].startswith("calibrating") and "prefill_vs_norm" not in short
++
++    def test_history_survives_restart(self):
++        tmp_path = self.tmp
++        n = make(tmp_path)
++        for _ in range(MIN_HISTORY):
++            n.check("m", 0, None, 400, 4000.0, 32768, 400)
++        n.flush()
++        again = make(tmp_path).check("m", 0, None, 400, 4000.0, 32768, 400)
++        assert again["decode_norm_source"] == f"history n={MIN_HISTORY}"
++
++    def test_unreadable_files_are_ignored(self):
++        tmp_path = self.tmp
++        (tmp_path / "bench.json").write_text("{not json", encoding="utf-8")
++        (tmp_path / "hist.json").write_text("[1, 2]", encoding="utf-8")
++        out = Norms(bench_file=tmp_path / "bench.json", history_file=tmp_path / "hist.json").check(
++            "m", 0, None, 400, 4000.0, 0, 400)
++        assert "context_window" not in out and out["decode_norm_source"].startswith("calibrating")
++
++    def test_summary_lines(self):
++        t = {"cache_n": 0, "prompt_n": 7238, "prompt_ms": 3272.4, "prompt_per_second": 2211.8,
++             "predicted_per_second": 54.4, "context_window": 65536, "context_used": 7580, "context_used_pct": 11.6,
++             "decode_norm_source": "bench", "decode_norm_tok_s": 75.3, "prefill_norm_source": "calibrating 0/5"}
++        self.assertEqual(summary(t), {"stato": "🔴 lento (-28%)", "velocità": "54 tok/s (norma 75)",
++                                      "prompt": "7.2k tok in 3.3 s (2212 tok/s)", "contesto": "7.6k / 65.5k (12%)"})
++        t.update(predicted_per_second=70.0)
++        self.assertEqual(summary(t)["stato"], "🟢 normale (-7%)")
++        t.update(predicted_per_second=60.0)
++        self.assertEqual(summary(t)["stato"], "🟡 un po' lento (-20%)")
++        for k in ("decode_norm_tok_s", "decode_norm_source"):
++            t.pop(k)
++        self.assertEqual(summary(t)["stato"], "⚪ in taratura")
++        self.assertEqual(summary({"prompt_n": 0, "cache_n": 500})["prompt"], "tutto dalla cache")
++
++
++if __name__ == "__main__":
++    unittest.main()

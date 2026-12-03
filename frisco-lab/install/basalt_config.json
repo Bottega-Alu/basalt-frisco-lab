@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "alias": "qwen",
+      "model": "models/Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+      "gpu": "0",
+      "max-context": 65536,
+      "kv": "int8",
+      "prefill-cpu-share": 0.5,
+      "pool-workers": 8
+    },
+    {
+      "alias": "qwen-abliterated",
+      "model": "models/Qwen3.8-FN-NVFP4-DQ6_K-abliterated.basalt",
+      "gpu": "0",
+      "max-context": 65536,
+      "kv": "int8",
+      "prefill-cpu-share": 0.5,
+      "pool-workers": 8
+    },
+    {
+      "alias": "qwen-iq3",
+      "model": "models/Qwen3.8-FN-UD-IQ3_XXS.basalt",
+      "gpu": "0",
+      "max-context": 65536,
+      "kv": "int8",
+      "prefill-cpu-share": 0.5,
+      "pool-workers": 8
+    },
+    {
+      "alias": "gemma",
+      "model": "models/upstream-gemma4/Gemma-4-26B-A4B-it-NVFP4-F8.basalt",
+      "gpu": "0",
+      "max-context": 65536,
+      "vision": "off",
+      "kv": "fp8"
+    },
+    {
+      "alias": "inkling",
+      "model": "models/Inkling-2-Mini-NVFP4-MX8.basalt",
+      "gpu": "0",
+      "max-context": 32768,
+      "kv": "fp8",
+      "expert-cache": 1500
+    }
+  ],
+  "engine": {
+    "resident-experts": true,
+    "vram-reserve-mib": 1024,
+    "vision": "dynamic"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "allowed-host": [
+      "<lan-ip>",
+      "localhost",
+      "127.0.0.1"
+    ]
+  }
+}

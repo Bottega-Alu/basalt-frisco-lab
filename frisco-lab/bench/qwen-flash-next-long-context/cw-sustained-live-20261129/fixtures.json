@@ -1,0 +1,11 @@
+{
+  "executable_sha256": "46baff8670275f47645aad8f61788fb4b1981ae54b97cd4190097a85f9b29920",
+  "pack": "C:\\PROJECTS\\basalt\\models\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+  "pack_bytes": 131681979197,
+  "prompts": {
+    "131072": {
+      "length": 129472,
+      "sha256": "2ac6fea96a4360e9096a8e72d14b3ffce960e3afe8d64a7dde6109f1cb065829"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+basalt-bench: starting C:\PROJECTS\basalt\bin\basalt.exe (log: ops/community\engine.log)
+basalt-bench: engine: warning: only 0 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: engine: warning: only 313 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: loading 68.4 GiB
+basalt-bench: loading 47.5 / 68.4 GiB (69%)
+basalt-bench: loading weights 68.4 / 68.4 GiB done (15 s)
+basalt-bench: engine ready in 30 s
+  run 1 conv    57.0 tok/s, 1104 tokens
+  run 1 struct  74.7 tok/s, 7230 tokens
+  run 1 prose   60.3 tok/s, 1189 tokens
+basalt-bench: starting C:\PROJECTS\basalt\bin\basalt.exe (log: ops/community\engine-1.log)
+basalt-bench: engine: warning: only 0 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: engine: warning: only 97 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: engine: warning: only 525 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: loading 68.4 GiB
+basalt-bench: loading 47.4 / 68.4 GiB (69%)
+basalt-bench: loading weights 68.4 / 68.4 GiB done (15 s)
+basalt-bench: engine ready in 32 s
+  run 1 pp16384 16676 tokens, 4795 t/s engine, 4645 t/s wall
+basalt-bench: starting C:\PROJECTS\basalt\bin\basalt.exe (log: ops/community\engine-2.log)
+basalt-bench: engine: warning: only 0 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: engine: warning: only 211 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: engine: warning: only 441 MiB free once the slots are written (reserve 700 MiB); shrinking the expert cache
+basalt-bench: loading 68.4 GiB
+basalt-bench: loading 49.1 / 68.4 GiB (71%)
+basalt-bench: loading weights 68.4 / 68.4 GiB done (15 s)
+basalt-bench: engine ready in 29 s
+  run 1 pp65536 66617 tokens, 5267 t/s engine, 5221 t/s wall
+basalt-bench  build ae30a3cc43  power limit 360 W
+
+| test      |  t/s | accept % | draft len |
+| --------- | ---: | -------: | --------: |
+| pp16384   | 4795 |        - |         - |
+| pp65536   | 5267 |        - |         - |
+| tg conv   |   57 |     73.4 |      2.05 |
+| tg struct |   75 |     98.3 |      6.93 |
+| tg prose  |   60 |     67.4 |      1.68 |
+
+hardware (measured before the engine starts)
+  CPU   AMD Ryzen 9 9950X3D, 16 cores
+  RAM   read 40.5 GB/s
+  GPU   RTX 5080  PCIe 5.0 x8  host-to-device 28.9 GB/s
+
+community-1: prefill 16K 4795.3 t/s (3.5 s), prefill 64K 5266.7 t/s (12.6 s), decode 70.1 t/s (9523 tokens in 135.9 s), each measured cold
+
+COMMUNITY ROW:
+    {
+      "submitter": "Bottega-Alu",
+      "date": "2026-11-23",
+      "commit": "ae30a3cc43",
+      "preset": "community-1",
+      "model": "Qwen3.8-Flash-Next",
+      "gpus": [
+        {
+          "name": "RTX 5080",
+          "vram_gib": 16,
+          "power_w": 360,
+          "pcie": "5.0 x8",
+          "h2d_gbps": 28.9
+        }
+      ],
+      "ram_gib": 126,
+      "cpu": "AMD Ryzen 9 9950X3D, 16 cores",
+      "ram_gbps": 40.5,
+      "os": "Windows",
+      "quant": "NVFP4",
+      "kv": "int8",
+      "prefill_16k_tps": 4795.3,
+      "prefill_64k_tps": 5266.7,
+      "decode_tps": 70.1,
+      "decode_conv_tps": 57.0,
+      "decode_struct_tps": 74.7,
+      "decode_prose_tps": 60.3,
+      "accept_conv_pct": 73.4,
+      "accept_struct_pct": 98.3,
+      "accept_prose_pct": 67.4,
+      "draft_len_conv": 2.0,
+      "draft_len_struct": 6.9,
+      "draft_len_prose": 1.7,
+      "engine_args": "--gpu 0 --max-context 66661 --kv int8"
+    }
+basalt-bench: the row was added to C:/PROJECTS/basalt/.work/basalt-community/docs/community/benchmarks.json; review it, commit it and open a pull request (docs/community.md)

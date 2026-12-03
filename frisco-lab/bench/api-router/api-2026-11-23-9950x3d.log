@@ -1,0 +1,5 @@
+inkling: load 56.5s | decode [] tok/s | prefill [] tok/s (prompt None tok, ttft [None, None])
+gemma: load 5.4s | decode [113.9, 118.2, 117.7] tok/s | prefill [3570.7, 3621.6] tok/s (prompt 12719 tok, ttft [3.562, 3.512])
+qwen: load 33.2s | decode [58.7, 61.3, 54.6] tok/s | prefill [3927.1, 4085.4] tok/s (prompt 11958 tok, ttft [3.045, 2.927])
+qwen-abliterated: load 44.6s | decode [64.3, 57.2, 52.3] tok/s | prefill [3918.1, 3940.0] tok/s (prompt 11958 tok, ttft [3.052, 3.035])
+qwen-iq3: load 26.3s | decode [73.6, 77.5, 77.9] tok/s | prefill [4373.8, 4463.6] tok/s (prompt 11958 tok, ttft [2.734, 2.679])

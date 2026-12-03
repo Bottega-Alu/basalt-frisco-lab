@@ -1,0 +1,6 @@
+models: ['qwen', 'qwen-abliterated', 'qwen-iq3', 'gemma', 'inkling']
+short: prompt 30 tok, gen 400 tok, decode 125.4 tok/s, prefill 312.5 tok/s, wall 42.4s
+    Il vecchio faro di Capo Scoglio non era solo una torre di pietra; era un guardiano silenzioso, un gigante di granito che sfidava l’ira dell’Atlantico da oltre u
+long: prompt 14964 tok, gen 256 tok, decode 100.3 tok/s, prefill 2977.0 tok/s, wall 7.8s
+    Il documento fornito è un registro tecnico dettagliato (changelog e documentazione di sviluppo) del progetto **Basalt**, un motore di inferenza per modelli ling
+load qwen-abliterated: loaded 35.6s

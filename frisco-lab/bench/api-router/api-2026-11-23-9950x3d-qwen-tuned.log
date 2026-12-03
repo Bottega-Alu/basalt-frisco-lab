@@ -1,0 +1,3 @@
+qwen: load 28.9s | decode [59.1, 61.3, 56.6] tok/s | prefill [3890.0, 4045.3] tok/s (prompt 11958 tok, ttft [3.074, 2.956])
+qwen-abliterated: load 37.3s | decode [55.4, 56.0, 58.0] tok/s | prefill [3881.2, 4046.7] tok/s (prompt 11958 tok, ttft [3.081, 2.955])
+qwen-iq3: load 24.9s | decode [71.9, 81.7, 77.2] tok/s | prefill [4244.9, 4377.0] tok/s (prompt 11958 tok, ttft [2.817, 2.732])

@@ -1,0 +1,517 @@
+{
+ "inkling": {
+  "passed": 10,
+  "total": 12,
+  "secs": 796.2,
+  "rows": [
+   {
+    "id": "duration",
+    "pass": true,
+    "err": "",
+    "secs": 41.2,
+    "finish": "stop",
+    "completion_tokens": 2211
+   },
+   {
+    "id": "intervals",
+    "pass": true,
+    "err": "",
+    "secs": 8.9,
+    "finish": "stop",
+    "completion_tokens": 596
+   },
+   {
+    "id": "lru",
+    "pass": true,
+    "err": "",
+    "secs": 11.8,
+    "finish": "stop",
+    "completion_tokens": 786
+   },
+   {
+    "id": "roman",
+    "pass": false,
+    "err": "no code",
+    "secs": 177.2,
+    "finish": "length",
+    "completion_tokens": 12000
+   },
+   {
+    "id": "calc",
+    "pass": false,
+    "err": "no code",
+    "secs": 180.3,
+    "finish": "length",
+    "completion_tokens": 12000
+   },
+   {
+    "id": "toposort",
+    "pass": true,
+    "err": "",
+    "secs": 33.4,
+    "finish": "stop",
+    "completion_tokens": 2347
+   },
+   {
+    "id": "justify",
+    "pass": true,
+    "err": "",
+    "secs": 45.1,
+    "finish": "stop",
+    "completion_tokens": 3119
+   },
+   {
+    "id": "minwindow",
+    "pass": true,
+    "err": "",
+    "secs": 16.5,
+    "finish": "stop",
+    "completion_tokens": 1099
+   },
+   {
+    "id": "dijkstra",
+    "pass": true,
+    "err": "",
+    "secs": 19.2,
+    "finish": "stop",
+    "completion_tokens": 1270
+   },
+   {
+    "id": "csvline",
+    "pass": true,
+    "err": "",
+    "secs": 80.9,
+    "finish": "stop",
+    "completion_tokens": 5843
+   },
+   {
+    "id": "sudoku",
+    "pass": true,
+    "err": "",
+    "secs": 90.4,
+    "finish": "stop",
+    "completion_tokens": 6098
+   },
+   {
+    "id": "flatten",
+    "pass": true,
+    "err": "",
+    "secs": 91.3,
+    "finish": "stop",
+    "completion_tokens": 6450
+   }
+  ]
+ },
+ "gemma": {
+  "passed": 10,
+  "total": 12,
+  "secs": 84.9,
+  "rows": [
+   {
+    "id": "duration",
+    "pass": false,
+    "err": "ValueError: Units must appear in order h, m, s and not repeat. Found: h",
+    "secs": 11.9,
+    "finish": "stop",
+    "completion_tokens": 544
+   },
+   {
+    "id": "intervals",
+    "pass": true,
+    "err": "",
+    "secs": 3.0,
+    "finish": "stop",
+    "completion_tokens": 311
+   },
+   {
+    "id": "lru",
+    "pass": true,
+    "err": "",
+    "secs": 5.2,
+    "finish": "stop",
+    "completion_tokens": 516
+   },
+   {
+    "id": "roman",
+    "pass": true,
+    "err": "",
+    "secs": 6.7,
+    "finish": "stop",
+    "completion_tokens": 654
+   },
+   {
+    "id": "calc",
+    "pass": false,
+    "err": "AssertionError: 1 2",
+    "secs": 9.1,
+    "finish": "stop",
+    "completion_tokens": 860
+   },
+   {
+    "id": "toposort",
+    "pass": true,
+    "err": "",
+    "secs": 5.2,
+    "finish": "stop",
+    "completion_tokens": 526
+   },
+   {
+    "id": "justify",
+    "pass": true,
+    "err": "",
+    "secs": 5.0,
+    "finish": "stop",
+    "completion_tokens": 499
+   },
+   {
+    "id": "minwindow",
+    "pass": true,
+    "err": "",
+    "secs": 5.3,
+    "finish": "stop",
+    "completion_tokens": 531
+   },
+   {
+    "id": "dijkstra",
+    "pass": true,
+    "err": "",
+    "secs": 5.4,
+    "finish": "stop",
+    "completion_tokens": 539
+   },
+   {
+    "id": "csvline",
+    "pass": true,
+    "err": "",
+    "secs": 7.6,
+    "finish": "stop",
+    "completion_tokens": 716
+   },
+   {
+    "id": "sudoku",
+    "pass": true,
+    "err": "",
+    "secs": 12.0,
+    "finish": "stop",
+    "completion_tokens": 1065
+   },
+   {
+    "id": "flatten",
+    "pass": true,
+    "err": "",
+    "secs": 8.5,
+    "finish": "stop",
+    "completion_tokens": 792
+   }
+  ]
+ },
+ "qwen": {
+  "passed": 12,
+  "total": 12,
+  "secs": 1100.5,
+  "rows": [
+   {
+    "id": "duration",
+    "pass": true,
+    "err": "",
+    "secs": 87.7,
+    "finish": "stop",
+    "completion_tokens": 3891
+   },
+   {
+    "id": "intervals",
+    "pass": true,
+    "err": "",
+    "secs": 11.8,
+    "finish": "stop",
+    "completion_tokens": 637
+   },
+   {
+    "id": "lru",
+    "pass": true,
+    "err": "",
+    "secs": 13.9,
+    "finish": "stop",
+    "completion_tokens": 727
+   },
+   {
+    "id": "roman",
+    "pass": true,
+    "err": "",
+    "secs": 164.6,
+    "finish": "stop",
+    "completion_tokens": 9468
+   },
+   {
+    "id": "calc",
+    "pass": true,
+    "err": "",
+    "secs": 148.3,
+    "finish": "stop",
+    "completion_tokens": 10050
+   },
+   {
+    "id": "toposort",
+    "pass": true,
+    "err": "",
+    "secs": 59.9,
+    "finish": "stop",
+    "completion_tokens": 3885
+   },
+   {
+    "id": "justify",
+    "pass": true,
+    "err": "",
+    "secs": 35.2,
+    "finish": "stop",
+    "completion_tokens": 2168
+   },
+   {
+    "id": "minwindow",
+    "pass": true,
+    "err": "",
+    "secs": 27.9,
+    "finish": "stop",
+    "completion_tokens": 1608
+   },
+   {
+    "id": "dijkstra",
+    "pass": true,
+    "err": "",
+    "secs": 146.9,
+    "finish": "stop",
+    "completion_tokens": 9147
+   },
+   {
+    "id": "csvline",
+    "pass": true,
+    "err": "",
+    "secs": 86.1,
+    "finish": "stop",
+    "completion_tokens": 9412
+   },
+   {
+    "id": "sudoku",
+    "pass": true,
+    "err": "",
+    "secs": 163.1,
+    "finish": "stop",
+    "completion_tokens": 10513
+   },
+   {
+    "id": "flatten",
+    "pass": true,
+    "err": "",
+    "secs": 155.1,
+    "finish": "stop",
+    "completion_tokens": 9398
+   }
+  ]
+ },
+ "qwen-abliterated": {
+  "passed": 12,
+  "total": 12,
+  "secs": 1316.1,
+  "rows": [
+   {
+    "id": "duration",
+    "pass": true,
+    "err": "",
+    "secs": 162.4,
+    "finish": "stop",
+    "completion_tokens": 7477
+   },
+   {
+    "id": "intervals",
+    "pass": true,
+    "err": "",
+    "secs": 11.5,
+    "finish": "stop",
+    "completion_tokens": 608
+   },
+   {
+    "id": "lru",
+    "pass": true,
+    "err": "",
+    "secs": 16.3,
+    "finish": "stop",
+    "completion_tokens": 970
+   },
+   {
+    "id": "roman",
+    "pass": true,
+    "err": "",
+    "secs": 165.1,
+    "finish": "stop",
+    "completion_tokens": 9505
+   },
+   {
+    "id": "calc",
+    "pass": true,
+    "err": "",
+    "secs": 148.9,
+    "finish": "stop",
+    "completion_tokens": 9929
+   },
+   {
+    "id": "toposort",
+    "pass": true,
+    "err": "",
+    "secs": 47.0,
+    "finish": "stop",
+    "completion_tokens": 2969
+   },
+   {
+    "id": "justify",
+    "pass": true,
+    "err": "",
+    "secs": 107.2,
+    "finish": "stop",
+    "completion_tokens": 6671
+   },
+   {
+    "id": "minwindow",
+    "pass": true,
+    "err": "",
+    "secs": 55.0,
+    "finish": "stop",
+    "completion_tokens": 3150
+   },
+   {
+    "id": "dijkstra",
+    "pass": true,
+    "err": "",
+    "secs": 146.5,
+    "finish": "stop",
+    "completion_tokens": 8472
+   },
+   {
+    "id": "csvline",
+    "pass": true,
+    "err": "",
+    "secs": 151.1,
+    "finish": "stop",
+    "completion_tokens": 9488
+   },
+   {
+    "id": "sudoku",
+    "pass": true,
+    "err": "",
+    "secs": 159.8,
+    "finish": "stop",
+    "completion_tokens": 10719
+   },
+   {
+    "id": "flatten",
+    "pass": true,
+    "err": "",
+    "secs": 145.3,
+    "finish": "stop",
+    "completion_tokens": 9471
+   }
+  ]
+ },
+ "qwen-iq3": {
+  "passed": 12,
+  "total": 12,
+  "secs": 703.3,
+  "rows": [
+   {
+    "id": "duration",
+    "pass": true,
+    "err": "",
+    "secs": 86.7,
+    "finish": "stop",
+    "completion_tokens": 4898
+   },
+   {
+    "id": "intervals",
+    "pass": true,
+    "err": "",
+    "secs": 11.5,
+    "finish": "stop",
+    "completion_tokens": 883
+   },
+   {
+    "id": "lru",
+    "pass": true,
+    "err": "",
+    "secs": 20.7,
+    "finish": "stop",
+    "completion_tokens": 2041
+   },
+   {
+    "id": "roman",
+    "pass": true,
+    "err": "",
+    "secs": 75.9,
+    "finish": "stop",
+    "completion_tokens": 9453
+   },
+   {
+    "id": "calc",
+    "pass": true,
+    "err": "",
+    "secs": 17.7,
+    "finish": "stop",
+    "completion_tokens": 1950
+   },
+   {
+    "id": "toposort",
+    "pass": true,
+    "err": "",
+    "secs": 40.4,
+    "finish": "stop",
+    "completion_tokens": 3563
+   },
+   {
+    "id": "justify",
+    "pass": true,
+    "err": "",
+    "secs": 35.3,
+    "finish": "stop",
+    "completion_tokens": 3282
+   },
+   {
+    "id": "minwindow",
+    "pass": true,
+    "err": "",
+    "secs": 13.7,
+    "finish": "stop",
+    "completion_tokens": 1182
+   },
+   {
+    "id": "dijkstra",
+    "pass": true,
+    "err": "",
+    "secs": 59.3,
+    "finish": "stop",
+    "completion_tokens": 5517
+   },
+   {
+    "id": "csvline",
+    "pass": true,
+    "err": "",
+    "secs": 102.8,
+    "finish": "stop",
+    "completion_tokens": 9405
+   },
+   {
+    "id": "sudoku",
+    "pass": true,
+    "err": "",
+    "secs": 123.1,
+    "finish": "stop",
+    "completion_tokens": 9983
+   },
+   {
+    "id": "flatten",
+    "pass": true,
+    "err": "",
+    "secs": 116.2,
+    "finish": "stop",
+    "completion_tokens": 9584
+   }
+  ]
+ }
+}

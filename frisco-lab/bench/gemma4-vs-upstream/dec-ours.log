@@ -1,0 +1,8 @@
+ours rep0 ctx     48: prefill    152.5 tok/s, decode   87.0 tok/s (256 tok)
+ours rep0 ctx   2048: prefill   3300.6 tok/s, decode   87.5 tok/s (256 tok)
+ours rep0 ctx   8192: prefill   3230.4 tok/s, decode   82.0 tok/s (256 tok)
+ours rep0 ctx  16000: prefill   3046.6 tok/s, decode   75.8 tok/s (256 tok)
+ours rep1 ctx     48: prefill    916.0 tok/s, decode   88.1 tok/s (256 tok)
+ours rep1 ctx   2048: prefill   3516.5 tok/s, decode   87.3 tok/s (256 tok)
+ours rep1 ctx   8192: prefill   3245.0 tok/s, decode   82.3 tok/s (256 tok)
+ours rep1 ctx  16000: prefill   3071.3 tok/s, decode   78.2 tok/s (256 tok)

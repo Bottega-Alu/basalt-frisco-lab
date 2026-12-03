@@ -1,0 +1,12 @@
+lock taken after 0 s
+unload qwen-abliterated: unloaded in 9.7s; models {'qwen': 'unloaded', 'qwen-abliterated': 'unloaded', 'qwen-iq3': 'unloaded', 'gemma': 'unloaded', 'inkling': 'unloaded'}
+3221 MiB, 16303 MiB
+dec-ours exit=0
+dec-up-spec exit=0
+dec-up-nospec exit=0
+dec-up-fp8 exit=0
+gate-ours exit=0
+gate-up exit=0
+released
+load qwen-abliterated: loaded in 36.5s; models {'qwen': 'unloaded', 'qwen-abliterated': 'loaded', 'qwen-iq3': 'unloaded', 'gemma': 'unloaded', 'inkling': 'unloaded'}
+run_cmp exit=0

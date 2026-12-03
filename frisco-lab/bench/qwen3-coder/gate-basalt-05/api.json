@@ -1,0 +1,86 @@
+{
+  "chat": {
+    "id": "chatcmpl-b44ee3b9b2304e698e1b4f21",
+    "object": "chat.completion",
+    "created": 1795997972,
+    "model": "qwen3-coder",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Una **cache LRU** (Least Recently Used) è un algoritmo di gestione della cache che si basa sul principio di rimpiazzare i dati meno recentemente utilizzati quando la cache è piena.\n\n### Come funziona la cache LRU:\n\n1. **Principio"
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 16,
+      "completion_tokens": 64,
+      "total_tokens": 80,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 16,
+      "prompt_ms": 116.2,
+      "prompt_per_token_ms": 7.263,
+      "prompt_per_second": 137.7,
+      "predicted_n": 64,
+      "predicted_ms": 536.9,
+      "predicted_per_token_ms": 8.389,
+      "predicted_per_second": 119.2,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    }
+  },
+  "tool": {
+    "id": "chatcmpl-c51f0b7d6ec64e0d831443e2",
+    "object": "chat.completion",
+    "created": 1795997973,
+    "model": "qwen3-coder",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_f195fc007a9b4173bc2176ec",
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Milan\",\"unit\":\"celsius\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 297,
+      "completion_tokens": 34,
+      "total_tokens": 331,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 297,
+      "prompt_ms": 238.8,
+      "prompt_per_token_ms": 0.804,
+      "prompt_per_second": 1243.7,
+      "predicted_n": 34,
+      "predicted_ms": 418.5,
+      "predicted_per_token_ms": 12.309,
+      "predicted_per_second": 81.2,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    }
+  }
+}

@@ -1,0 +1,38 @@
+basalt-probe: starting the engine
+basalt-probe: engine: warning: only 0 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache
+basalt-probe: engine: warning: only 433 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache
+basalt-probe: loading 68.4 GiB
+basalt-probe: loading 48.3 / 68.4 GiB (70%)
+basalt-probe: loading weights 68.4 / 68.4 GiB done (15 s)
+basalt-probe: engine ready in 32 s
+basalt-probe: adaptive tier at the given swap count: PROBE end adapt every=1 swaps=96 decay=0.850 moved=0 peer_moved=0 kept=0 ms=1
+  cold conv   51.0 tok/s, 400 tokens
+  cold struct 68.5 tok/s, 400 tokens
+  cold prose  47.8 tok/s, 400 tokens
+basalt-probe: pool pick 4 frees 3 cores
+  chunk share 0.60: 2107 ms (3888 tok/s) (warm-up)
+  chunk share 0.00: 2715 ms (3017 tok/s)
+  chunk share 1.00: 3341 ms (2452 tok/s)
+  chunk share 0.60: 2760 ms (2968 tok/s)
+  chunk share 0.45: 2338 ms (3503 tok/s)
+  chunk share 0.45: 1941 ms (4220 tok/s)
+  chunk share 0.60: 2371 ms (3455 tok/s)
+basalt-probe: prefill share: balance 0.45, +19.9% over 0.60
+  adapt 1/96/0.85: 64.8 tok/s (prose 62.9, struct 71.2; reset 138 ms, 1820 + 0 slots moved, 0 kept)
+  adapt 64/256/0.70: 54.1 tok/s (prose 57.7, struct 45.4; reset 172 ms, 2294 + 0 slots moved, 0 kept)
+  adapt 1/160/0.85: 64.2 tok/s (prose 61.9, struct 72.3; reset 127 ms, 1665 + 0 slots moved, 0 kept)
+  adapt 1/12/0.85: 58.8 tok/s (prose 62.0, struct 50.9; reset 170 ms, 2300 + 0 slots moved, 0 kept)
+  adapt 1/96/0.85: 65.9 tok/s (prose 64.6, struct 70.5; reset 136 ms, 1846 + 0 slots moved, 0 kept)
+basalt-probe: adapt test: 5 runs in 134.6 s
+basalt-probe: 187.8 s after READY
+basalt-probe
+  5080 826 GB/s | PCIe 48.1 GB/s | RAM 41 GB/s
+  experts 5080 2463 / RAM rest | KV int8 | ctx 64k
+  decode cold  prose 48 conv 51 struct 68 tok/s (measured)
+  adapt test  1/96/0.85 65 66 | 64/256/0.70 54 | 1/160/0.85 64 | 1/12/0.85 59 tok/s (band 3.0%)
+  suggested: --pool-workers 4 (94 us/expert, best 94 us)
+  suggested: --prefill-cpu-share 0.45 (prefill +20%)
+  config: --resident-experts --vram-reserve-mib 1024 --max-context 65536 --kv int8
+  wall  220.7 s
+
+  Measured on this machine. Hand-tuned settings can still beat these.

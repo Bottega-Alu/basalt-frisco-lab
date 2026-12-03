@@ -1,0 +1,1 @@
+inkling: load 44.6s | decode [41.1, 46.5, 44.3] tok/s | prefill [4352.9, 4417.2] tok/s (prompt 13150 tok, ttft [3.021, 2.977])

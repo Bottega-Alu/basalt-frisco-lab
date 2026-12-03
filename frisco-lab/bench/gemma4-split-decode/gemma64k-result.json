@@ -1,0 +1,19 @@
+{
+  "context": 65536,
+  "prompt_tokens": 65272,
+  "reserved_output": 256,
+  "exe_sha256": "46baff8670275f47645aad8f61788fb4b1981ae54b97cd4190097a85f9b29920",
+  "prompt_sha256": "8f6f4e893f8ea8000aecfbbf10a3ec8fa5b91e6acf781e1d35c2229406b1062c",
+  "answer": "Based on the provided technical documentation, the values for the requested registry entries are:\n\n*   **amber:** 62173\n*   **cedar:** 83419\n*   **violet:** 35728\n\n***\n\n### Technical Summary of the Basalt Engine\n\nThe Basalt engine is a high-performance, multi-model inference framework designed for advanced architectures, including Mixture-of-Experts (MoE) and dense models. It is optimized for NVIDIA Blackwell (sm_120) and Ada (sm_89) architectures, supporting massive context windows—up to 1,048,576 tokens—through sophisticated memory management and multi-GPU orchestration.\n\n**Model Architecture and Loading**\nBasalt utilizes a modular approach where each model resides in dedicated directories and implements a specific `ModelAdapter`. The loading process is highly optimized via a `LoadPlan`, which manages memory allocation for weights, caches, and tiers in a single unbuffered pass. A key innovation is the \"adaptive expert tier,\" which dynamically moves frequently routed experts into VRAM to maximize throughput, while less active experts reside in system RAM or on SSD.\n\n**Multi-GPU and Memory Management**\nThe",
+  "done": "DONE 256 65272 33754.2 4374.1 length 0 0 0 59664 61440 0 0 0.0 65272 0 256",
+  "load_s": 4.994540700005018,
+  "request_s": 38.15347409999231,
+  "prefill_tok_s": 1933.7445414200308,
+  "decode_tok_s": 58.526325415514044,
+  "retrieved": [
+    true,
+    true,
+    true
+  ],
+  "correct_order": true
+}

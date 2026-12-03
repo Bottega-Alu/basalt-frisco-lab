@@ -1,0 +1,68 @@
+
+Totale (375 richieste)
+  gemma: 65 richieste (0 errore) | decode pesata 84.9 tok/s, media semplice 87.0, min 25.6 max 201.9 | token generati 17020
+    prefill (prompt >= 2000, 15 req): 3730 tok/s, prompt max 14964
+  inkling: 32 richieste (0 errore) | decode pesata 65.4 tok/s, media semplice 54.3, min 27.2 max 72.7 | token generati 58427
+    prefill (prompt >= 2000, 6 req): 4534 tok/s, prompt max 13150
+  qwen: 55 richieste (0 errore) | decode pesata 65.3 tok/s, media semplice 53.9, min 20.8 max 114.0 | token generati 83374
+    prefill (prompt >= 2000, 11 req): 3791 tok/s, prompt max 11958
+  qwen-abliterated: 160 richieste (0 errore) | decode pesata 50.8 tok/s, media semplice 48.5, min 19.6 max 69.3 | token generati 367586
+    prefill (prompt >= 2000, 66 req): 3867 tok/s, prompt max 41853
+  qwen-iq3: 63 richieste (0 errore) | decode pesata 85.9 tok/s, media semplice 71.2, min 28.4 max 129.5 | token generati 83941
+    prefill (prompt >= 2000, 15 req): 3609 tok/s, prompt max 11958
+
+Giorno 2026-11-22
+  gemma: 4 richieste (0 errore) | decode pesata 107.6 tok/s, media semplice 109.1, min 89.8 max 129.8 | token generati 494
+  qwen: 8 richieste (0 errore) | decode pesata 44.6 tok/s, media semplice 44.9, min 38.2 max 50.3 | token generati 1698
+  qwen-abliterated: 17 richieste (0 errore) | decode pesata 49.5 tok/s, media semplice 46.6, min 31.2 max 54.5 | token generati 35178
+    prefill (prompt >= 2000, 7 req): 3101 tok/s, prompt max 12177
+  qwen-iq3: 2 richieste (0 errore) | decode pesata 56.3 tok/s, media semplice 56.3, min 56.1 max 56.5 | token generati 552
+
+Giorno 2026-11-23
+  gemma: 25 richieste (0 errore) | decode pesata 98.1 tok/s, media semplice 96.7, min 31.5 max 133.4 | token generati 9455
+    prefill (prompt >= 2000, 2 req): 3854 tok/s, prompt max 12719
+  inkling: 20 richieste (0 errore) | decode pesata 67.4 tok/s, media semplice 59.2, min 31.3 max 72.7 | token generati 55755
+    prefill (prompt >= 2000, 2 req): 4534 tok/s, prompt max 13150
+  qwen: 26 richieste (0 errore) | decode pesata 67.3 tok/s, media semplice 58.6, min 20.8 max 114.0 | token generati 73997
+    prefill (prompt >= 2000, 4 req): 4088 tok/s, prompt max 11958
+  qwen-abliterated: 24 richieste (0 errore) | decode pesata 63.4 tok/s, media semplice 55.9, min 19.6 max 67.4 | token generati 82101
+    prefill (prompt >= 2000, 4 req): 4054 tok/s, prompt max 11958
+  qwen-iq3: 28 richieste (0 errore) | decode pesata 93.0 tok/s, media semplice 78.9, min 29.7 max 129.5 | token generati 65491
+    prefill (prompt >= 2000, 4 req): 4512 tok/s, prompt max 11958
+
+Giorno 2026-11-24
+  gemma: 30 richieste (0 errore) | decode pesata 62.2 tok/s, media semplice 65.3, min 25.6 max 118.4 | token generati 5462
+    prefill (prompt >= 2000, 11 req): 3504 tok/s, prompt max 14423
+  inkling: 12 richieste (0 errore) | decode pesata 40.0 tok/s, media semplice 46.2, min 27.2 max 59.1 | token generati 2672
+    prefill (prompt >= 2000, 4 req): 4534 tok/s, prompt max 13150
+  qwen: 12 richieste (0 errore) | decode pesata 58.9 tok/s, media semplice 51.7, min 21.0 max 70.0 | token generati 2672
+    prefill (prompt >= 2000, 4 req): 4088 tok/s, prompt max 11958
+  qwen-abliterated: 24 richieste (0 errore) | decode pesata 49.6 tok/s, media semplice 47.5, min 21.5 max 69.3 | token generati 70325
+    prefill (prompt >= 2000, 9 req): 3233 tok/s, prompt max 24037
+  qwen-iq3: 33 richieste (0 errore) | decode pesata 67.9 tok/s, media semplice 65.6, min 28.4 max 93.3 | token generati 17898
+    prefill (prompt >= 2000, 11 req): 3297 tok/s, prompt max 11958
+
+Giorno 2026-11-28
+  qwen-abliterated: 21 richieste (0 errore) | decode pesata 47.2 tok/s, media semplice 50.0, min 34.1 max 59.1 | token generati 23809
+    prefill (prompt >= 2000, 7 req): 2781 tok/s, prompt max 26057
+
+Giorno 2026-11-29
+  gemma: 2 richieste (0 errore) | decode pesata 114.2 tok/s, media semplice 112.8, min 100.3 max 125.4 | token generati 656
+    prefill (prompt >= 2000, 1 req): 2993 tok/s, prompt max 14964
+  qwen-abliterated: 4 richieste (0 errore) | decode pesata 53.0 tok/s, media semplice 48.1, min 29.4 max 56.6 | token generati 6222
+    prefill (prompt >= 2000, 2 req): 1956 tok/s, prompt max 7996
+
+Giorno 2026-11-30
+  gemma: 4 richieste (0 errore) | decode pesata 161.6 tok/s, media semplice 153.3, min 113.5 max 201.9 | token generati 953
+    prefill (prompt >= 2000, 1 req): 10689 tok/s, prompt max 14964
+  qwen-abliterated: 1 richieste (0 errore) | decode pesata 42.7 tok/s, media semplice 42.7, min 42.7 max 42.7 | token generati 95
+
+Giorno 2026-12-03
+  qwen-abliterated: 15 richieste (0 errore) | decode pesata 35.3 tok/s, media semplice 34.4, min 19.8 max 42.7 | token generati 25398
+    prefill (prompt >= 2000, 7 req): 2201 tok/s, prompt max 13740
+
+Giorno ?
+  qwen: 9 richieste (0 errore) | decode pesata 54.2 tok/s, media semplice 51.5, min 43.1 max 59.0 | token generati 5007
+    prefill (prompt >= 2000, 3 req): 2877 tok/s, prompt max 7776
+  qwen-abliterated: 54 richieste (0 errore) | decode pesata 50.4 tok/s, media semplice 49.7, min 27.0 max 61.3 | token generati 124458
+    prefill (prompt >= 2000, 30 req): 5639 tok/s, prompt max 41853

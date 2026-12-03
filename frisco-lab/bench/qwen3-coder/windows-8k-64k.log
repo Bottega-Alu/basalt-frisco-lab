@@ -1,0 +1,8 @@
+Starting 8192
+{'window': 8192, 'input_tokens': 7928, 'wall_s': 8.745417300000554, 'output_tokens': 256, 'prefill_s': 4.3824, 'prefill_tps': 1809.0543994158454, 'decode_tps': 58.92779043804525, 'codes_found': 3, 'correct_order': True, 'done': 'DONE 256 7928 4382.4 4344.3 length 0 0 0 95993 98304 0 0 0.0 7928 0 256', 'peak_board_mib': 15513, 'placement': ['basalt gemma4: expert cache: 79 of 128 experts per layer on the GPU (9.37 GiB), the rest come over the bus']}
+Starting 16384
+{'window': 16384, 'input_tokens': 16120, 'wall_s': 14.681629700004123, 'output_tokens': 256, 'prefill_s': 10.4342, 'prefill_tps': 1544.91959134385, 'decode_tps': 60.460063294128766, 'codes_found': 3, 'correct_order': True, 'done': 'DONE 256 16120 10434.2 4234.2 length 0 0 0 95264 98304 0 0 0.0 16120 0 256', 'peak_board_mib': 15550, 'placement': ['basalt gemma4: expert cache: 72 of 128 experts per layer on the GPU (8.54 GiB), the rest come over the bus']}
+Starting 32768
+{'window': 32768, 'input_tokens': 32504, 'error': 'the engine ended before READY (see C:\\PROJECTS\\basalt\\ops\\qwen3-coder\\windows-8k-64k\\32768.log)', 'peak_board_mib': 4961, 'placement': ['basalt: error: gemma4: 60 VRAM expert slots per layer fit, a window needs 64 (free 9603 MiB after the dense tensors and the caches)']}
+Starting 65536
+{'window': 65536, 'input_tokens': 65272, 'error': 'the engine ended before READY (see C:\\PROJECTS\\basalt\\ops\\qwen3-coder\\windows-8k-64k\\65536.log)', 'peak_board_mib': 5042, 'placement': ['basalt: error: gemma4: 34 VRAM expert slots per layer fit, a window needs 64 (free 6531 MiB after the dense tensors and the caches)']}
