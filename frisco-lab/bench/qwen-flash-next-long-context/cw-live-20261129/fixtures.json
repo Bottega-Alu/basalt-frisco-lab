@@ -1,0 +1,19 @@
+{
+  "executable_sha256": "46baff8670275f47645aad8f61788fb4b1981ae54b97cd4190097a85f9b29920",
+  "pack": "C:\\PROJECTS\\basalt\\models\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+  "pack_bytes": 131681979197,
+  "prompts": {
+    "98304": {
+      "length": 98048,
+      "sha256": "e5d4fbc5485f020ac4a332620ff9cbc6f1f2accc8138a53d258e779a66af6416"
+    },
+    "131072": {
+      "length": 130816,
+      "sha256": "1f56582a424979f8b0f079a6efe77311507f43c723c0ba74689f02f96c4c3d3c"
+    },
+    "65536": {
+      "length": 65280,
+      "sha256": "1c1034204e8ffd7f70109f50640532b7d7a93fe0c10c61709df2b0e13c721d29"
+    }
+  }
+}

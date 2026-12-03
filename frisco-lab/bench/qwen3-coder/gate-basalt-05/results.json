@@ -1,0 +1,50 @@
+[
+  {
+    "fixture": "bugfix",
+    "samples": 16,
+    "top1": 16,
+    "top5": 16,
+    "done": "DONE 64 77 200.9 654.8 length 0 0 0 23176 24576 0 0 0.0 77 0 64",
+    "generation": "```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nThe fix changes the initial values from `a, b = 1, 1` to `a,"
+  },
+  {
+    "fixture": "chat",
+    "samples": 16,
+    "top1": 16,
+    "top5": 16,
+    "done": "DONE 64 30 107.1 446.1 length 0 0 0 24089 24576 0 0 0.0 30 0 64",
+    "generation": "Una cache LRU (Least Recently Used) è un algoritmo di gestione della memoria che rimuove gli elementi meno recentemente utilizzati quando la cache raggiunge la capacità massima.  \nConviene usarla quando si hanno accessi a dati con pattern di utilizzo temporali,"
+  },
+  {
+    "fixture": "chat_long",
+    "samples": 11,
+    "top1": 9,
+    "top5": 11,
+    "done": "DONE 43 75 94.8 273.8 length 0 0 0 16332 16512 0 0 0.0 75 0 43",
+    "generation": "The actual move happens when the moved-from object is passed to a function that takes an rvalue reference parameter, or when the move constructor/assignment operator is called.\n\nThe source object is left in a valid but unspecified"
+  },
+  {
+    "fixture": "coding",
+    "samples": 16,
+    "top1": 16,
+    "top5": 16,
+    "done": "DONE 64 42 104.1 627.0 length 0 0 0 23180 24576 0 0 0.0 42 0 64",
+    "generation": "```python\ndef merge_intervals(xs: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    if not xs:\n        return []\n    \n    # Sort intervals by start time\n    xs.sort()\n    \n    merged = [xs[0]]\n    \n    for current_start, current_end in xs["
+  },
+  {
+    "fixture": "tools",
+    "samples": 9,
+    "top1": 9,
+    "top5": 9,
+    "done": "DONE 34 410 257.7 429.9 stop 0 0 0 11825 13056 0 0 0.0 410 0 34",
+    "generation": "<tool_call>\n<function=get_weather>\n<parameter=city>\nMilan\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  {
+    "fixture": "tools_result",
+    "samples": 6,
+    "top1": 6,
+    "top5": 6,
+    "done": "DONE 22 477 255.8 309.1 length 0 0 0 7500 8448 0 0 0.0 477 0 22",
+    "generation": "The function `parse_duration` is defined in the file `src/util/time.py` at line 42"
+  }
+]

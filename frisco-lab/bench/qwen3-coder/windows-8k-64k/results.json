@@ -1,0 +1,54 @@
+[
+  {
+    "window": 8192,
+    "input_tokens": 7928,
+    "wall_s": 8.745417300000554,
+    "output_tokens": 256,
+    "prefill_s": 4.3824,
+    "prefill_tps": 1809.0543994158454,
+    "decode_tps": 58.92779043804525,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 7928 4382.4 4344.3 length 0 0 0 95993 98304 0 0 0.0 7928 0 256",
+    "answer": "**Registry Codes:**\n\n- **Amber:** 62173\n- **Cedar:** 83419\n- **Violet:** 35728\n\n---\n\n### Basalt Memory and Inference: A Deep Dive\n\nBasalt is a high-performance inference engine designed for large language models (LLMs), with a strong emphasis on memory efficiency, scalability, and real-time performance. Its architecture is built to handle complex models like Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, and others, while maintaining low latency and high throughput. Understanding how Basalt manages memory and performs inference is crucial for developers and users aiming to optimize model deployment and usage.\n\n#### Memory Management in Basalt\n\nBasalt's memory management is a sophisticated blend of VRAM, system RAM, and disk-based storage, tailored to support large models and long conversations without compromising performance. The engine dynamically allocates memory across multiple GPU cards, leveraging peer-to-peer (P2P) communication for efficient data transfer.\n\n1. **VRAM Allocation and Tiering:**\n   - Basalt uses a tiered memory system where experts (the sparse components of MoE models) are placed in VRAM when available. If VR",
+    "peak_board_mib": 15513,
+    "placement": [
+      "basalt gemma4: expert cache: 79 of 128 experts per layer on the GPU (9.37 GiB), the rest come over the bus"
+    ]
+  },
+  {
+    "window": 16384,
+    "input_tokens": 16120,
+    "wall_s": 14.681629700004123,
+    "output_tokens": 256,
+    "prefill_s": 10.4342,
+    "prefill_tps": 1544.91959134385,
+    "decode_tps": 60.460063294128766,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 16120 10434.2 4234.2 length 0 0 0 95264 98304 0 0 0.0 16120 0 256",
+    "answer": "Here are the registry entries for the specified models:\n\n- **Amber**: `62173`\n- **Cedar**: `83419`\n- **Violet**: `35728`\n\n---\n\n### Basalt Memory and Inference: A Deep Dive\n\nBasalt, a high-performance inference engine, is designed with sophisticated memory management and efficient inference capabilities, especially for large language models (LLMs). Its architecture is built to handle the computational demands of modern AI models while optimizing resource usage, particularly in GPU memory (VRAM) and system RAM.\n\n#### Memory Management in Basalt\n\nOne of the core strengths of Basalt is its **adaptive memory tiering system**. This system dynamically allocates and manages memory across different tiers—VRAM, system RAM, and even disk storage—depending on the model's requirements and the available resources. For instance, when a model's expert layers (common in MoE architectures like DeepSeek) don't fit entirely into VRAM, Basalt intelligently places them in system RAM or even on disk, using a **resident expert cache**. This ensures that the model can still function without running out of memory, albeit with a potential performance trade-off.\n\nThe engine uses a **RAM reserve**",
+    "peak_board_mib": 15550,
+    "placement": [
+      "basalt gemma4: expert cache: 72 of 128 experts per layer on the GPU (8.54 GiB), the rest come over the bus"
+    ]
+  },
+  {
+    "window": 32768,
+    "input_tokens": 32504,
+    "error": "the engine ended before READY (see C:\\PROJECTS\\basalt\\ops\\qwen3-coder\\windows-8k-64k\\32768.log)",
+    "peak_board_mib": 4961,
+    "placement": [
+      "basalt: error: gemma4: 60 VRAM expert slots per layer fit, a window needs 64 (free 9603 MiB after the dense tensors and the caches)"
+    ]
+  },
+  {
+    "window": 65536,
+    "input_tokens": 65272,
+    "error": "the engine ended before READY (see C:\\PROJECTS\\basalt\\ops\\qwen3-coder\\windows-8k-64k\\65536.log)",
+    "peak_board_mib": 5042,
+    "placement": [
+      "basalt: error: gemma4: 34 VRAM expert slots per layer fit, a window needs 64 (free 6531 MiB after the dense tensors and the caches)"
+    ]
+  }
+]

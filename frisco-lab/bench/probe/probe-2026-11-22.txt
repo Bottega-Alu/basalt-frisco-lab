@@ -1,0 +1,36 @@
+basalt-probe: starting the engine
+basalt-probe: engine: warning: only 0 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache
+basalt-probe: engine: warning: only 571 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache
+basalt-probe: loading 68.4 GiB
+basalt-probe: loading 48.6 / 68.4 GiB (71%)
+basalt-probe: loading weights 68.4 / 68.4 GiB done (16 s)
+basalt-probe: engine ready in 54 s
+basalt-probe: adaptive tier at the given swap count: PROBE end adapt every=1 swaps=96 decay=0.850 moved=0 peer_moved=0 kept=0 ms=1
+  cold conv   26.3 tok/s, 400 tokens
+  cold struct 60.4 tok/s, 400 tokens
+  cold prose  37.5 tok/s, 400 tokens
+  chunk share 0.60: 2156 ms (3799 tok/s) (warm-up)
+  chunk share 0.00: 2824 ms (2901 tok/s)
+  chunk share 1.00: 3437 ms (2384 tok/s)
+  chunk share 0.60: 3021 ms (2712 tok/s)
+  chunk share 0.45: 2559 ms (3201 tok/s)
+  chunk share 0.45: 2097 ms (3907 tok/s)
+  chunk share 0.60: 2511 ms (3263 tok/s)
+basalt-probe: prefill share: balance 0.45, +18.8% over 0.60
+  adapt 1/96/0.85: 56.6 tok/s (prose 54.0, struct 66.0; reset 153 ms, 1861 + 0 slots moved, 0 kept)
+  adapt 64/256/0.70: 43.5 tok/s (prose 47.0, struct 35.5; reset 201 ms, 2340 + 0 slots moved, 0 kept)
+  adapt 1/160/0.85: 44.7 tok/s (prose 42.2, struct 54.5; reset 133 ms, 1670 + 0 slots moved, 0 kept)
+  adapt 1/12/0.85: 44.3 tok/s (prose 45.6, struct 40.9; reset 202 ms, 2344 + 0 slots moved, 0 kept)
+  adapt 1/96/0.85: 54.9 tok/s (prose 53.4, struct 60.0; reset 173 ms, 1867 + 0 slots moved, 0 kept)
+basalt-probe: adapt test: 5 runs in 170.7 s
+basalt-probe: 241.4 s after READY
+basalt-probe
+  5080 60 GB/s | PCIe 42.3 GB/s | RAM 42 GB/s
+  experts 5080 2515 / RAM rest | KV int8 | ctx 64k
+  decode cold  prose 37 conv 26 struct 60 tok/s (measured)
+  adapt test  1/96/0.85 57 55 | 64/256/0.70 43 | 1/160/0.85 45 | 1/12/0.85 44 tok/s (band 3.0%)
+  suggested: --prefill-cpu-share 0.45 (prefill +19%)
+  config: --resident-experts --vram-reserve-mib 1024 --max-context 65536 --kv int8
+  wall  299.6 s
+
+  Measured on this machine. Hand-tuned settings can still beat these.

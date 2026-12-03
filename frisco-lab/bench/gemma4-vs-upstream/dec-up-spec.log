@@ -1,0 +1,8 @@
+up-spec rep0 ctx     48: prefill    323.0 tok/s, decode  204.1 tok/s (256 tok)
+up-spec rep0 ctx   2048: prefill  14851.3 tok/s, decode  231.3 tok/s (256 tok)
+up-spec rep0 ctx   8192: prefill  14306.7 tok/s, decode  253.3 tok/s (256 tok)
+up-spec rep0 ctx  16000: prefill  12400.2 tok/s, decode  143.9 tok/s (256 tok)
+up-spec rep1 ctx     48: prefill    368.9 tok/s, decode  384.4 tok/s (256 tok)
+up-spec rep1 ctx   2048: prefill  15375.4 tok/s, decode  234.6 tok/s (256 tok)
+up-spec rep1 ctx   8192: prefill  14389.6 tok/s, decode  262.2 tok/s (256 tok)
+up-spec rep1 ctx  16000: prefill  12452.3 tok/s, decode  228.9 tok/s (256 tok)

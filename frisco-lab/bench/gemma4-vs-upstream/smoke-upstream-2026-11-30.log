@@ -1,0 +1,14 @@
+gemma/short: prompt 30 tok, gen 400, decode 173.3 tok/s, prefill 173.3, finish length, wall 31.5s
+    Il vecchio faro di Capo Scoglio non era solo una torre di pietra; era un guardiano silenzioso, un gigante con un occhio di fuoco che sfidava l’abisso.
+gemma/tools: prompt 66 tok, gen 16, decode 113.5 tok/s, prefill 450.2, finish tool_calls, wall 0.3s
+    tool_calls: [{"id": "call_d7b3cbdd9c1543ba83929f3e", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Milano\"}"}}]
+    
+gemma/long: prompt 14964 tok, gen 256, decode None tok/s, prefill None, finish length, wall 3.5s
+    timings keys: ['contesto', 'prompt', 'stato', 'velocità']
+    Il documento è un registro tecnico dettagliato (changelog e documentazione di sviluppo) del progetto **Basalt**, un motore di inferenza per modelli li
+gemma/thinking: prompt 31 tok, gen 281, decode 201.9 tok/s, prefill 223.7, finish stop, wall 1.6s
+    reasoning: *   Question: "Quanto fa 17*23?" (How much is 17*23?)     *   Constraint: "Rispondi col numero." (An
+    391
+qwen-abliterated/short: prompt 66 tok, gen 95, decode 42.7 tok/s, prefill 69.2, finish stop, wall 43.2s
+    reasoning: We need answer user in Italian: "Ciao, in una frase: cos'è un faro?" Need final one sentence. Need l
+    Un faro è una torre con una luce potente che guida e avvisa le navi, soprattutto di notte o in condizioni di scarsa visibilità.

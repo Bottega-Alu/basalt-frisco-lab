@@ -1,0 +1,8 @@
+Starting 65536
+{'window': 65536, 'input_tokens': 65272, 'kv': 'fp16', 'error': 'the engine ended before READY (see ops\\qwen3-coder\\kv-abba-64k\\1-65536-fp16.log)', 'placement': ['basalt: error: unknown argument: --kv']}
+Starting 65536
+{'window': 65536, 'input_tokens': 65272, 'kv': 'int8', 'error': 'the engine ended before READY (see ops\\qwen3-coder\\kv-abba-64k\\2-65536-int8.log)', 'placement': ['basalt: error: unknown argument: --kv']}
+Starting 65536
+{'window': 65536, 'input_tokens': 65272, 'kv': 'int8', 'error': 'the engine ended before READY (see ops\\qwen3-coder\\kv-abba-64k\\3-65536-int8.log)', 'placement': ['basalt: error: unknown argument: --kv']}
+Starting 65536
+{'window': 65536, 'input_tokens': 65272, 'kv': 'fp16', 'error': 'the engine ended before READY (see ops\\qwen3-coder\\kv-abba-64k\\4-65536-fp16.log)', 'placement': ['basalt: error: unknown argument: --kv']}

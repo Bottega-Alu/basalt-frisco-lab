@@ -1,0 +1,18 @@
+READY 4096 stop | INFO quant=NVFP4 gpus=0000:01:00.0 expert_slots=2880 expert_slots_primary=2880 ram_experts_mib=3158 kv=fp16 spill_experts=0 spill_total=3840 spill_bytes=0
+
+[conv] prompt 39 tok; libero: 199 tok in 1.1 s (178.0 tok/s incl. prompt), uguali al riferimento per 6/199  | DONE 199 39 128.6 979.6 stop 113 190 0 39241 40140 0 0 0.0 39 0 88
+   motore: 'Ciao! Ecco una spiegazione rapida e semplice:\n\nLo **Stretto di Hormuz** è un passaggio d\'acqua strettissimo situato tra l\'Oman e l\'Iran, che collega il Golfo Persico al Golfo di Oman e all\'Oceano Indiano.\n\n**Perché è fondamentale per il petrolio?**\nÈ considerato il "collo di bottiglia" più important'
+   rif.  : 'Ciao! Ecco una spiegazione semplice e veloce:\n\n**Cos\'è:** Lo Stretto di Hormuz è un passaggio d\'acqua strettissimo (un "collo di bottiglia" naturale) situato tra l\'Oman e l\'Iran, che collega il Golfo Persico al Golfo di Oman e all\'Oceano Indiano.\n\n**Perché conta per il petrolio:** È la via marittima'
+   teacher forcing su 100 posizioni: top-1 96.0 %, rif. nel top-5 100.0 %, logprob mediana del token rif. -0.000
+
+[struct] prompt 35 tok; libero: 129 tok in 0.7 s (188.2 tok/s incl. prompt), uguali al riferimento per 18/129  | DONE 129 35 122.6 557.4 stop 103 115 0 15221 16530 0 0 0.0 35 0 29
+   motore: '```python\ndef sieve_of_eratosthenes(n):\n    if n <= 2:\n        return []\n    \n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    r'
+   rif.  : '```python\ndef sieve_of_eratosthenes(n):\n    if n < 2:\n        return []\n    \n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    re'
+   teacher forcing su 65 posizioni: top-1 98.5 %, rif. nel top-5 100.0 %, logprob mediana del token rif. 0.000
+
+[prose] prompt 29 tok; libero: 168 tok in 1.1 s (156.3 tok/s incl. prompt), uguali al riferimento per 7/168  | DONE 168 29 124.7 939.7 stop 99 286 0 40310 41437 0 0 0.0 29 0 71
+   motore: 'The Atlantic did not merely strike the cliffs; it hammered them with a rhythmic, bone-deep violence that made the very foundation of the lighthouse shudder. Inside the lantern room, the air tasted of salt and old brass, thick with the frantic pulse of the rotating lens. Outside, the world had dissol'
+   rif.  : 'The Atlantic did not merely strike the tower; it attempted to dismantle it. Each wave arrived like a siege engine, a mountain of black, churning brine that slammed against the granite base with a force that vibrated upward through the very marrow of Elias’s bones. High above the chaos, within the gl'
+   teacher forcing su 84 posizioni: top-1 90.5 %, rif. nel top-5 100.0 %, logprob mediana del token rif. -0.027
+
+GATE OK

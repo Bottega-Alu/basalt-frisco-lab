@@ -1,0 +1,39 @@
+basalt-probe: starting the engine
+basalt-probe: engine: warning: only 0 MiB free once the slots are written (reserve 300 MiB); shrinking the expert cache
+basalt-probe: engine: warning: only 0 MiB free once the slots are written (reserve 300 MiB); shrinking the expert cache
+basalt-probe: loading 68.4 GiB
+basalt-probe: loading 48.9 / 68.4 GiB (71%)
+basalt-probe: engine: warning: only 237 MiB of VRAM free, requests may stall; close other programs that use the GPU
+basalt-probe: loading weights 68.4 / 68.4 GiB done (15 s)
+basalt-probe: engine ready in 30 s
+basalt-probe: adaptive tier at the given swap count: PROBE end adapt every=1 swaps=96 decay=0.850 moved=0 peer_moved=0 kept=0 ms=0
+  cold conv   55.3 tok/s, 400 tokens
+  cold struct 75.0 tok/s, 400 tokens
+  cold prose  54.0 tok/s, 400 tokens
+basalt-probe: pool pick 4 frees 3 cores
+  chunk share 0.60: 1969 ms (4161 tok/s) (warm-up)
+  chunk share 0.00: 2581 ms (3173 tok/s)
+  chunk share 1.00: 3137 ms (2612 tok/s)
+  chunk share 0.60: 2598 ms (3154 tok/s)
+  chunk share 0.45: 2272 ms (3606 tok/s)
+  chunk share 0.45: 1926 ms (4254 tok/s)
+  chunk share 0.60: 2216 ms (3697 tok/s)
+basalt-probe: prefill share: balance 0.45, +14.7% over 0.60
+  adapt 1/96/0.85: 65.3 tok/s (prose 62.9, struct 73.3; reset 133 ms, 1822 + 0 slots moved, 0 kept)
+  adapt 64/256/0.70: 55.3 tok/s (prose 60.7, struct 43.8; reset 178 ms, 2411 + 0 slots moved, 0 kept)
+  adapt 1/160/0.85: 67.0 tok/s (prose 64.8, struct 74.7; reset 126 ms, 1694 + 0 slots moved, 0 kept)
+  adapt 1/12/0.85: 60.7 tok/s (prose 66.2, struct 48.5; reset 174 ms, 2416 + 0 slots moved, 0 kept)
+  adapt 1/96/0.85: 64.9 tok/s (prose 62.8, struct 71.7; reset 140 ms, 1884 + 0 slots moved, 0 kept)
+basalt-probe: adapt test: 5 runs in 131.0 s
+basalt-probe: 180.1 s after READY
+basalt-probe
+  5080 822 GB/s | PCIe 46.6 GB/s | RAM 42 GB/s
+  experts 5080 2602 / RAM rest | KV int8 | ctx 64k
+  decode cold  prose 54 conv 55 struct 75 tok/s (measured)
+  adapt test  1/96/0.85 65 65 | 64/256/0.70 55 | 1/160/0.85 67 | 1/12/0.85 61 tok/s (band 3.0%)
+  suggested: --pool-workers 4 (67 us/expert, best 67 us)
+  suggested: --prefill-cpu-share 0.45 (prefill +15%)
+  config: --resident-experts --vram-reserve-mib 300 --max-context 65536 --kv int8
+  wall  211.4 s
+
+  Measured on this machine. Hand-tuned settings can still beat these.

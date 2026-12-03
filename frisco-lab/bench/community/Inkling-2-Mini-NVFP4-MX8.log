@@ -1,0 +1,71 @@
+basalt-bench: starting C:\PROJECTS\basalt\bin\basalt.exe (log: ops/community\engine.log)
+basalt-bench: loading 17.0 GiB
+basalt-bench: loading weights 17.0 / 17.0 GiB done (4 s)
+basalt-bench: engine ready in 7 s
+  run 1 conv    57.0 tok/s, 1200 tokens
+  run 1 struct  54.9 tok/s, 8192 tokens
+  run 1 prose   61.2 tok/s, 969 tokens
+basalt-bench: starting C:\PROJECTS\basalt\bin\basalt.exe (log: ops/community\engine-1.log)
+basalt-bench: loading 17.0 GiB
+basalt-bench: loading weights 17.0 / 17.0 GiB done (4 s)
+basalt-bench: engine ready in 7 s
+  run 1 pp16384 15810 tokens, 4920 t/s engine, 4834 t/s wall
+basalt-bench: starting C:\PROJECTS\basalt\bin\basalt.exe (log: ops/community\engine-2.log)
+basalt-bench: loading 17.0 GiB
+basalt-bench: loading weights 17.0 / 17.0 GiB done (4 s)
+basalt-bench: engine ready in 7 s
+  run 1 pp65536 63189 tokens, 4331 t/s engine, 4314 t/s wall
+basalt-bench  build ae30a3cc43  power limit 360 W
+
+| test      |  t/s | accept % | draft len |
+| --------- | ---: | -------: | --------: |
+| pp16384   | 4920 |        - |         - |
+| pp65536   | 4331 |        - |         - |
+| tg conv   |   57 |     76.9 |      1.16 |
+| tg struct |   55 |     98.3 |      4.96 |
+| tg prose  |   61 |     54.6 |      0.99 |
+
+hardware (measured before the engine starts)
+  CPU   AMD Ryzen 9 9950X3D, 16 cores
+  RAM   read 37.9 GB/s
+  GPU   RTX 5080  PCIe 5.0 x8  host-to-device 28.9 GB/s
+
+community-1: prefill 16K 4920.0 t/s (3.2 s), prefill 64K 4330.9 t/s (14.6 s), decode 55.7 t/s (10361 tokens in 186.0 s), each measured cold
+
+COMMUNITY ROW:
+    {
+      "submitter": "Bottega-Alu",
+      "date": "2026-11-23",
+      "commit": "ae30a3cc43",
+      "preset": "community-1",
+      "model": "Inkling-2-Mini",
+      "gpus": [
+        {
+          "name": "RTX 5080",
+          "vram_gib": 16,
+          "power_w": 360,
+          "pcie": "5.0 x8",
+          "h2d_gbps": 28.9
+        }
+      ],
+      "ram_gib": 126,
+      "cpu": "AMD Ryzen 9 9950X3D, 16 cores",
+      "ram_gbps": 37.9,
+      "os": "Windows",
+      "quant": "NVFP4",
+      "kv": "fp16",
+      "prefill_16k_tps": 4920.0,
+      "prefill_64k_tps": 4330.9,
+      "decode_tps": 55.7,
+      "decode_conv_tps": 57.0,
+      "decode_struct_tps": 54.9,
+      "decode_prose_tps": 61.2,
+      "accept_conv_pct": 76.9,
+      "accept_struct_pct": 98.3,
+      "accept_prose_pct": 54.6,
+      "draft_len_conv": 1.2,
+      "draft_len_struct": 5.0,
+      "draft_len_prose": 1.0,
+      "engine_args": "--gpu 0 --max-context 63233"
+    }
+basalt-bench: the row was added to C:/PROJECTS/basalt/.work/basalt-community/docs/community/benchmarks.json; review it, commit it and open a pull request (docs/community.md)

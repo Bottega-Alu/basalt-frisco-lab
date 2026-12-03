@@ -1,0 +1,32 @@
+unload qwen-abliterated (200, 8.9, '{"status": "unloaded", "service": "basalt", "model": "qwen-abliterated", "loaded": false, "loading": false, "load": null, "asleep": false, "auto_load": true, "structured_output": {"formats": ["json_ob')
+load inkling (200, 7.0, '{"status": "loaded", "service": "basalt", "model": "inkling", "loaded": true, "loading": false, "load": null, "asleep": false, "auto_load": true, "structured_output": {"formats": ["json_object", "json')
+unload inkling (200, 1.0, '{"status": "unloaded", "service": "basalt", "model": "inkling", "loaded": false, "loading": false, "load": null, "asleep": false, "auto_load": true, "structured_output": {"formats": ["json_object", "j')
+load qwen-abliterated (200, 34.2, '{"status": "loaded", "service": "basalt", "model": "qwen-abliterated", "loaded": true, "loading": false, "load": null, "asleep": false, "auto_load": true, "structured_output": {"formats": ["json_objec')
+{
+ "1_qwen_abl_loaded": {
+  "total": 16303,
+  "used": 15354,
+  "free": 624
+ },
+ "2_windows_only": {
+  "total": 16303,
+  "used": 1657,
+  "free": 14321
+ },
+ "3_inkling_loaded": {
+  "total": 16303,
+  "used": 13603,
+  "free": 2375
+ },
+ "inkling_log": [],
+ "4_after_inkling_unload": {
+  "total": 16303,
+  "used": 1696,
+  "free": 14282
+ },
+ "5_qwen_abl_back": {
+  "total": 16303,
+  "used": 15066,
+  "free": 912
+ }
+}

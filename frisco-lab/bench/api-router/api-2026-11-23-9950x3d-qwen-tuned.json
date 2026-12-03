@@ -1,0 +1,251 @@
+{
+ "qwen": {
+  "load_s": 28.9,
+  "warm": {
+   "ttft_s": 28.637,
+   "completion_tokens": 8,
+   "prompt_tokens": 61,
+   "decode_tok_s": 26.0,
+   "total_s": 28.91
+  },
+  "short": [
+   {
+    "ttft_s": 0.706,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 59.1,
+    "total_s": 7.46
+   },
+   {
+    "ttft_s": 0.678,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 61.3,
+    "total_s": 7.19
+   },
+   {
+    "ttft_s": 0.656,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 56.6,
+    "total_s": 7.71
+   }
+  ],
+  "long": [
+   {
+    "ttft_s": 3.074,
+    "completion_tokens": 64,
+    "prompt_tokens": 11958,
+    "decode_tok_s": 34.9,
+    "total_s": 4.88,
+    "prefill_tok_s": 3890.0
+   },
+   {
+    "ttft_s": 2.956,
+    "completion_tokens": 64,
+    "prompt_tokens": 11958,
+    "decode_tok_s": 46.9,
+    "total_s": 4.3,
+    "prefill_tok_s": 4045.3
+   }
+  ],
+  "engine": [
+   "basalt serve: elastic KV: about 65536 cells fit in the 1 session (65536 at full context) before the expert cache reaches the 285 slots a prompt chunk needs",
+   "basalt generate: expert cache auto: 9.23 GiB free, 1024 MiB reserved (+39 MiB for the draft head, +208 MiB for what loads after) -> 3100 slots",
+   "basalt generate: warning: only 0 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: warning: only 949 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: warning: only 833 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: warning: only 948 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: elastic KV: 32768 cells backed per session, the other 0.46 GiB of KV are the expert cache's last 181 slots until a request needs them",
+   "basalt generate: expert cache 2484 slots, 6.40 GiB of VRAM; policy is",
+   "basalt serve: prompt chunk auto: 21504 tokens, a 384-slot ring",
+   "basalt serve: elastic KV: about 65536 cells fit in the 1 session (65536 at full context) before the expert cache reaches the 285 slots a prompt chunk needs",
+   "basalt serve: prompt 61 tokens = 0 reused + 61 read in 935 ms (65.2 tok/s), 8 generated in 357 ms (22.4 tok/s), drafts accepted 6 of 12, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 22.4% (2148 hits / 9600 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 596 ms (129.3 tok/s), 201 generated in 3849 ms (52.2 tok/s), drafts accepted 91 of 132, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 59.4% (70089 hits / 118080 lookups)",
+   "basalt serve: prompt 280 tokens = 277 reused + 3 read in 0 ms (22075.1 tok/s), 197 generated in 2965 ms (66.4 tok/s), drafts accepted 113 of 150, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 64.0% (72764 hits / 113760 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 562 ms (137.1 tok/s), 201 generated in 3763 ms (53.4 tok/s), drafts accepted 113 of 152, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 53.6% (62744 hits / 117120 lookups)",
+   "basalt serve: prompt 280 tokens = 277 reused + 3 read in 0 ms (10756.5 tok/s), 197 generated in 2820 ms (69.9 tok/s), drafts accepted 102 of 138, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 66.9% (75458 hits / 112800 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 546 ms (141.0 tok/s), 201 generated in 3857 ms (52.1 tok/s), drafts accepted 106 of 150, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 55.3% (66117 hits / 119520 lookups)",
+   "basalt serve: prompt 280 tokens = 277 reused + 3 read in 0 ms (17793.6 tok/s), 197 generated in 3263 ms (60.4 tok/s), drafts accepted 120 of 156, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 61.8% (69744 hits / 112800 lookups)",
+   "basalt serve: prompt 11958 tokens = 0 reused + 11958 read in 2958 ms (4042.8 tok/s), 37 generated in 837 ms (44.2 tok/s), drafts accepted 27 of 29, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 26.0% (5360 hits / 20640 lookups)",
+   "basalt serve: prompt 11993 tokens = 11953 reused + 40 read in 300 ms (133.5 tok/s), 29 generated in 712 ms (40.8 tok/s), drafts accepted 18 of 24, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 46.3% (9565 hits / 20640 lookups)",
+   "basalt serve: prompt 11958 tokens = 0 reused + 11958 read in 2889 ms (4139.7 tok/s), 37 generated in 431 ms (85.8 tok/s), drafts accepted 25 of 26, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 71.0% (14308 hits / 20160 lookups)"
+  ]
+ },
+ "qwen-abliterated": {
+  "load_s": 37.3,
+  "warm": {
+   "ttft_s": 37.033,
+   "completion_tokens": 8,
+   "prompt_tokens": 61,
+   "decode_tok_s": 22.3,
+   "total_s": 37.35
+  },
+  "short": [
+   {
+    "ttft_s": 0.719,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 55.4,
+    "total_s": 7.93
+   },
+   {
+    "ttft_s": 0.687,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 56.0,
+    "total_s": 7.81
+   },
+   {
+    "ttft_s": 0.646,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 58.0,
+    "total_s": 7.53
+   }
+  ],
+  "long": [
+   {
+    "ttft_s": 3.081,
+    "completion_tokens": 64,
+    "prompt_tokens": 11958,
+    "decode_tok_s": 30.8,
+    "total_s": 5.13,
+    "prefill_tok_s": 3881.2
+   },
+   {
+    "ttft_s": 2.955,
+    "completion_tokens": 64,
+    "prompt_tokens": 11958,
+    "decode_tok_s": 42.4,
+    "total_s": 4.44,
+    "prefill_tok_s": 4046.7
+   }
+  ],
+  "engine": [
+   "basalt serve: prompt 11993 tokens = 11953 reused + 40 read in 293 ms (136.5 tok/s), 29 generated in 671 ms (43.2 tok/s), drafts accepted 18 of 22, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 50.6% (9961 hits / 19680 lookups)",
+   "basalt generate: expert cache auto: 9.23 GiB free, 1024 MiB reserved (+39 MiB for the draft head, +208 MiB for what loads after) -> 3100 slots",
+   "basalt generate: warning: only 0 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: warning: only 920 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: warning: only 790 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: elastic KV: 32768 cells backed per session, the other 0.46 GiB of KV are the expert cache's last 181 slots until a request needs them",
+   "basalt generate: expert cache 2510 slots, 6.46 GiB of VRAM; policy is",
+   "basalt serve: prompt chunk auto: 21760 tokens, a 384-slot ring",
+   "basalt serve: elastic KV: about 65536 cells fit in the 1 session (65536 at full context) before the expert cache reaches the 285 slots a prompt chunk needs",
+   "basalt serve: prompt 61 tokens = 0 reused + 61 read in 867 ms (70.4 tok/s), 8 generated in 409 ms (19.6 tok/s), drafts accepted 7 of 12, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 22.2% (2236 hits / 10080 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 594 ms (129.6 tok/s), 203 generated in 3871 ms (52.4 tok/s), drafts accepted 99 of 140, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 58.0% (69030 hits / 119040 lookups)",
+   "basalt serve: prompt 280 tokens = 72 reused + 208 read in 718 ms (289.9 tok/s), 197 generated in 2692 ms (73.2 tok/s), drafts accepted 113 of 141, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 68.3% (74099 hits / 108480 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 580 ms (132.7 tok/s), 202 generated in 3808 ms (53.0 tok/s), drafts accepted 103 of 144, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 57.1% (67661 hits / 118560 lookups)",
+   "basalt serve: prompt 280 tokens = 72 reused + 208 read in 671 ms (309.9 tok/s), 197 generated in 2721 ms (72.4 tok/s), drafts accepted 111 of 135, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 66.1% (70384 hits / 106560 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 559 ms (137.8 tok/s), 202 generated in 3582 ms (56.4 tok/s), drafts accepted 114 of 158, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 56.2% (67499 hits / 120000 lookups)",
+   "basalt serve: prompt 280 tokens = 72 reused + 208 read in 629 ms (330.5 tok/s), 197 generated in 2739 ms (71.9 tok/s), drafts accepted 121 of 148, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 65.6% (70815 hits / 108000 lookups)",
+   "basalt serve: prompt 11958 tokens = 0 reused + 11958 read in 2970 ms (4026.9 tok/s), 34 generated in 1034 ms (32.9 tok/s), drafts accepted 22 of 31, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 21.3% (4809 hits / 22560 lookups)",
+   "basalt serve: prompt 11993 tokens = 11953 reused + 40 read in 348 ms (115.0 tok/s), 29 generated in 736 ms (39.4 tok/s), drafts accepted 15 of 17, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 50.1% (10106 hits / 20160 lookups)",
+   "basalt serve: prompt 11958 tokens = 0 reused + 11958 read in 2909 ms (4110.6 tok/s), 37 generated in 576 ms (64.2 tok/s), drafts accepted 25 of 32, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 64.8% (14924 hits / 23040 lookups)"
+  ]
+ },
+ "qwen-iq3": {
+  "load_s": 24.9,
+  "warm": {
+   "ttft_s": 24.674,
+   "completion_tokens": 8,
+   "prompt_tokens": 61,
+   "decode_tok_s": 35.4,
+   "total_s": 24.87
+  },
+  "short": [
+   {
+    "ttft_s": 0.559,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 71.9,
+    "total_s": 6.11
+   },
+   {
+    "ttft_s": 0.434,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 81.7,
+    "total_s": 5.32
+   },
+   {
+    "ttft_s": 0.499,
+    "completion_tokens": 400,
+    "prompt_tokens": 77,
+    "decode_tok_s": 77.2,
+    "total_s": 5.67
+   }
+  ],
+  "long": [
+   {
+    "ttft_s": 2.817,
+    "completion_tokens": 64,
+    "prompt_tokens": 11958,
+    "decode_tok_s": 42.0,
+    "total_s": 4.32,
+    "prefill_tok_s": 4244.9
+   },
+   {
+    "ttft_s": 2.732,
+    "completion_tokens": 64,
+    "prompt_tokens": 11958,
+    "decode_tok_s": 61.4,
+    "total_s": 3.76,
+    "prefill_tok_s": 4377.0
+   }
+  ],
+  "engine": [
+   "basalt serve: decode expert cache hit rate: 76.7% (15100 hits / 19680 lookups)",
+   "basalt serve: prompt 11993 tokens = 11953 reused + 40 read in 163 ms (245.6 tok/s), 29 generated in 530 ms (54.8 tok/s), drafts accepted 12 of 20, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 65.1% (14071 hits / 21600 lookups)",
+   "basalt generate: expert cache auto: 9.20 GiB free, 1024 MiB reserved (+39 MiB for the draft head, +208 MiB for what loads after) -> 3210 slots",
+   "basalt generate: warning: only 0 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: warning: only 959 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache",
+   "basalt generate: elastic KV: 32768 cells backed per session, the other 0.46 GiB of KV are the expert cache's last 245 slots until a request needs them",
+   "basalt generate: expert cache 3523 slots, 6.77 GiB of VRAM; policy is",
+   "basalt serve: prompt chunk auto: 24064 tokens, a 256-slot ring",
+   "basalt serve: elastic KV: about 65536 cells fit in the 1 session (65536 at full context) before the expert cache reaches the 322 slots a prompt chunk needs",
+   "basalt serve: prompt 61 tokens = 0 reused + 61 read in 643 ms (94.8 tok/s), 8 generated in 261 ms (30.7 tok/s), drafts accepted 8 of 13, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 30.2% (3047 hits / 10080 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 467 ms (164.8 tok/s), 202 generated in 2763 ms (73.1 tok/s), drafts accepted 118 of 165, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 63.3% (76912 hits / 121440 lookups)",
+   "basalt serve: prompt 280 tokens = 72 reused + 208 read in 471 ms (441.3 tok/s), 197 generated in 2371 ms (83.1 tok/s), drafts accepted 84 of 139, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 70.7% (85486 hits / 120960 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 379 ms (203.1 tok/s), 201 generated in 2727 ms (73.7 tok/s), drafts accepted 106 of 156, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 63.5% (77785 hits / 122400 lookups)",
+   "basalt serve: prompt 280 tokens = 277 reused + 3 read in 0 ms (26408.5 tok/s), 197 generated in 2195 ms (89.8 tok/s), drafts accepted 78 of 126, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 74.5% (88324 hits / 118560 lookups)",
+   "basalt serve: prompt 77 tokens = 0 reused + 77 read in 403 ms (191.2 tok/s), 203 generated in 2680 ms (75.8 tok/s), drafts accepted 110 of 155, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 61.7% (74611 hits / 120960 lookups)",
+   "basalt serve: prompt 280 tokens = 72 reused + 208 read in 446 ms (466.6 tok/s), 197 generated in 2093 ms (94.1 tok/s), drafts accepted 106 of 135, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 71.1% (77141 hits / 108480 lookups)",
+   "basalt serve: prompt 11958 tokens = 0 reused + 11958 read in 2715 ms (4404.8 tok/s), 34 generated in 723 ms (47.0 tok/s), drafts accepted 20 of 30, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 32.6% (7512 hits / 23040 lookups)",
+   "basalt serve: prompt 11993 tokens = 11953 reused + 40 read in 201 ms (199.0 tok/s), 29 generated in 607 ms (47.7 tok/s), drafts accepted 12 of 20, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 55.2% (12196 hits / 22080 lookups)",
+   "basalt serve: prompt 11958 tokens = 0 reused + 11958 read in 2671 ms (4477.7 tok/s), 39 generated in 349 ms (111.9 tok/s), drafts accepted 27 of 31, 1 checkpoints",
+   "basalt serve: decode expert cache hit rate: 73.2% (16521 hits / 22560 lookups)"
+  ]
+ }
+}

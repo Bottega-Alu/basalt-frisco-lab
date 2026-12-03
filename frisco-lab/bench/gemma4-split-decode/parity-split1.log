@@ -1,0 +1,73 @@
+swa    pos      0..   511 (512 rows): max|d| 6.628e-04  min cos 1.0000000
+swa    pos    512..  1023 (512 rows): max|d| 5.987e-04  min cos 1.0000000
+swa    pos   1024..  1535 (512 rows): max|d| 5.275e-04  min cos 1.0000000
+swa    pos   1536..  2047 (512 rows): max|d| 5.562e-04  min cos 1.0000000
+swa    pos   3584..  4095 (512 rows): max|d| 5.231e-04  min cos 1.0000000
+swa    pos   7680..  8191 (512 rows): max|d| 5.141e-04  min cos 1.0000000
+swa    pos  15872.. 15999 (128 rows): max|d| 3.943e-04  min cos 1.0000000
+bench swa    512 rows at 15488: simple 2.131 ms, tiled 0.250 ms (x8.5)
+global pos      0..   511 (512 rows): max|d| 5.389e-04  min cos 1.0000000
+global pos    512..  1023 (512 rows): max|d| 5.591e-04  min cos 1.0000000
+global pos   1024..  1535 (512 rows): max|d| 5.468e-04  min cos 1.0000000
+global pos   1536..  2047 (512 rows): max|d| 5.779e-04  min cos 1.0000000
+global pos   3584..  4095 (512 rows): max|d| 5.642e-04  min cos 1.0000000
+global pos   7680..  8191 (512 rows): max|d| 6.031e-04  min cos 1.0000000
+global pos  15872.. 15999 (128 rows): max|d| 4.907e-04  min cos 1.0000000
+bench global 512 rows at 15488: simple 108.755 ms, tiled 8.554 ms (x12.7)
+swa    pos      0..     8 (  9 rows): max|d| 5.097e-04  min cos 1.0000000
+swa    pos      9..    45 ( 37 rows): max|d| 4.107e-04  min cos 1.0000000
+swa    pos     46..   345 (300 rows): max|d| 5.497e-04  min cos 1.0000000
+swa    pos    346..   857 (512 rows): max|d| 5.047e-04  min cos 1.0000000
+swa    pos    858..  1369 (512 rows): max|d| 5.004e-04  min cos 1.0000000
+swa    pos   1370..  1881 (512 rows): max|d| 4.807e-04  min cos 1.0000000
+swa    pos   1882..  1890 (  9 rows): max|d| 3.996e-04  min cos 1.0000000
+swa    pos   1891..  2190 (300 rows): max|d| 4.771e-04  min cos 1.0000000
+swa    pos   2191..  2227 ( 37 rows): max|d| 4.253e-04  min cos 1.0000000
+swa    pos   2228..  2739 (512 rows): max|d| 5.236e-04  min cos 1.0000000
+swa    pos   2740..  3251 (512 rows): max|d| 4.723e-04  min cos 1.0000000
+global pos      0..     8 (  9 rows): max|d| 4.863e-04  min cos 1.0000000
+global pos      9..    45 ( 37 rows): max|d| 4.267e-04  min cos 1.0000000
+global pos     46..   345 (300 rows): max|d| 5.676e-04  min cos 1.0000000
+global pos    346..   857 (512 rows): max|d| 5.192e-04  min cos 1.0000000
+global pos    858..  1369 (512 rows): max|d| 6.297e-04  min cos 1.0000000
+global pos   1370..  1881 (512 rows): max|d| 5.022e-04  min cos 1.0000000
+global pos   1882..  1890 (  9 rows): max|d| 2.923e-04  min cos 1.0000000
+global pos   1891..  2190 (300 rows): max|d| 5.487e-04  min cos 1.0000000
+global pos   2191..  2227 ( 37 rows): max|d| 4.184e-04  min cos 1.0000000
+global pos   2228..  2739 (512 rows): max|d| 5.865e-04  min cos 1.0000000
+global pos   2740..  3251 (512 rows): max|d| 6.175e-04  min cos 1.0000000
+swa    decode pos      0 (1 rows): split vs simple max|d| 0.000e+00
+swa    decode pos      1 (8 rows): split vs simple max|d| 2.384e-07
+swa    decode pos     63 (1 rows): split vs simple max|d| 2.384e-07
+swa    decode pos     64 (8 rows): split vs simple max|d| 7.153e-07
+swa    decode pos     72 (1 rows): split vs simple max|d| 7.153e-07
+swa    decode pos   1023 (8 rows): split vs simple max|d| 2.146e-06
+swa    decode pos   1031 (1 rows): split vs simple max|d| 1.192e-06
+swa    decode pos   1032 (8 rows): split vs simple max|d| 2.623e-06
+swa    decode pos   1535 (1 rows): split vs simple max|d| 2.384e-06
+swa    decode pos   1536 (8 rows): split vs simple max|d| 2.742e-06
+swa    decode pos   2047 (1 rows): split vs simple max|d| 2.027e-06
+swa    decode pos   2049 (8 rows): split vs simple max|d| 2.623e-06
+swa    decode pos   4096 (1 rows): split vs simple max|d| 1.907e-06
+swa    decode pos   8191 (8 rows): split vs simple max|d| 2.146e-06
+swa    decode pos  13000 (1 rows): split vs simple max|d| 1.907e-06
+swa    decode pos  15990 (8 rows): split vs simple max|d| 2.146e-06
+bench swa    1 row at 15997: simple 0.1190 ms, split 0.0189 ms (x6.3)
+global decode pos      0 (1 rows): split vs simple max|d| 0.000e+00
+global decode pos      1 (8 rows): split vs simple max|d| 2.384e-07
+global decode pos     63 (1 rows): split vs simple max|d| 2.384e-07
+global decode pos     64 (8 rows): split vs simple max|d| 7.153e-07
+global decode pos     72 (1 rows): split vs simple max|d| 7.153e-07
+global decode pos   1023 (8 rows): split vs simple max|d| 2.146e-06
+global decode pos   1031 (1 rows): split vs simple max|d| 1.431e-06
+global decode pos   1032 (8 rows): split vs simple max|d| 1.907e-06
+global decode pos   1535 (1 rows): split vs simple max|d| 9.537e-07
+global decode pos   1536 (8 rows): split vs simple max|d| 1.431e-06
+global decode pos   2047 (1 rows): split vs simple max|d| 1.192e-06
+global decode pos   2049 (8 rows): split vs simple max|d| 2.146e-06
+global decode pos   4096 (1 rows): split vs simple max|d| 1.907e-06
+global decode pos   8191 (8 rows): split vs simple max|d| 3.099e-06
+global decode pos  13000 (1 rows): split vs simple max|d| 2.742e-06
+global decode pos  15990 (8 rows): split vs simple max|d| 3.576e-06
+bench global 1 row at 15997: simple 2.8568 ms, split 0.2407 ms (x11.9)
+gemma4_attn_parity: OK

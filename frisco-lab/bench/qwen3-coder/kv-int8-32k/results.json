@@ -1,0 +1,28 @@
+[
+  {
+    "window": 32768,
+    "input_tokens": 32504,
+    "kv": "int8",
+    "ready": "READY 32768 stop",
+    "engine_info": [
+      "INFO logit_bias=151936 context=32768 spec=0 mtp_max=0 lookup=0 engine=0.5.6",
+      "INFO eos_ids=151643,151645",
+      "INFO text_prompt=1",
+      "INFO commit=23969142ee cpu_l3=0-15;16-31",
+      "INFO quant=unknown gpus=0000:01:00.0 expert_slots=3456 kv_mib=1584"
+    ],
+    "wall_s": 38.99760609999066,
+    "output_tokens": 256,
+    "prefill_s": 33.1524,
+    "prefill_tps": 980.4418382982831,
+    "decode_tps": 43.93190554640308,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 32504 33152.4 5827.2 length 0 0 0 95464 98304 0 0 0.0 32504 0 256",
+    "answer": "**Registry entry: amber = 62173.**\n**Registry entry: cedar = 83419.**\n**Registry entry: violet = 35728.**\n\n### Basalt Memory Management and Inference Optimization\n\nBasalt's architecture is designed with sophisticated memory management and inference optimization at its core, enabling efficient handling of large language models (LLMs) across diverse hardware configurations. The system's approach to memory allocation, expert caching, and inference scheduling is pivotal in achieving high performance while maintaining resource efficiency.\n\n#### Memory Tiering and Expert Management\n\nBasalt employs a multi-tiered memory system to manage the vast amount of data required by LLMs. The primary memory tiers include VRAM (Video RAM), system RAM, and disk storage. Each tier is strategically utilized based on the model's requirements and the available hardware resources. For instance, in models like Qwen3.8-Flash-Next and DeepSeek-V4.1-Flash, the system dynamically allocates experts to these tiers. Experts that fit within the VRAM are placed there for fast access, while those that exceed the available VRAM are offloaded to system RAM or even disk storage. This tiering strategy ensures that the most frequently accessed data remains in",
+    "peak_board_mib": 15533,
+    "placement": [
+      "basalt gemma4: expert cache: 72 of 128 experts per layer on the GPU (8.54 GiB), the rest come over the bus"
+    ]
+  }
+]

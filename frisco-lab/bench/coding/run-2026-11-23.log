@@ -1,0 +1,65 @@
+inkling           duration   PASS 41.2s 2211 tok stop 
+inkling           intervals  PASS 8.9s 596 tok stop 
+inkling           lru        PASS 11.8s 786 tok stop 
+inkling           roman      FAIL 177.2s 12000 tok length no code
+inkling           calc       FAIL 180.3s 12000 tok length no code
+inkling           toposort   PASS 33.4s 2347 tok stop 
+inkling           justify    PASS 45.1s 3119 tok stop 
+inkling           minwindow  PASS 16.5s 1099 tok stop 
+inkling           dijkstra   PASS 19.2s 1270 tok stop 
+inkling           csvline    PASS 80.9s 5843 tok stop 
+inkling           sudoku     PASS 90.4s 6098 tok stop 
+inkling           flatten    PASS 91.3s 6450 tok stop 
+== inkling: 10/12 in 796.2s
+gemma             duration   FAIL 11.9s 544 tok stop ValueError: Units must appear in order h, m, s and not repeat. Found: h
+gemma             intervals  PASS 3.0s 311 tok stop 
+gemma             lru        PASS 5.2s 516 tok stop 
+gemma             roman      PASS 6.7s 654 tok stop 
+gemma             calc       FAIL 9.1s 860 tok stop AssertionError: 1 2
+gemma             toposort   PASS 5.2s 526 tok stop 
+gemma             justify    PASS 5.0s 499 tok stop 
+gemma             minwindow  PASS 5.3s 531 tok stop 
+gemma             dijkstra   PASS 5.4s 539 tok stop 
+gemma             csvline    PASS 7.6s 716 tok stop 
+gemma             sudoku     PASS 12.0s 1065 tok stop 
+gemma             flatten    PASS 8.5s 792 tok stop 
+== gemma: 10/12 in 84.9s
+qwen              duration   PASS 87.7s 3891 tok stop 
+qwen              intervals  PASS 11.8s 637 tok stop 
+qwen              lru        PASS 13.9s 727 tok stop 
+qwen              roman      PASS 164.6s 9468 tok stop 
+qwen              calc       PASS 148.3s 10050 tok stop 
+qwen              toposort   PASS 59.9s 3885 tok stop 
+qwen              justify    PASS 35.2s 2168 tok stop 
+qwen              minwindow  PASS 27.9s 1608 tok stop 
+qwen              dijkstra   PASS 146.9s 9147 tok stop 
+qwen              csvline    PASS 86.1s 9412 tok stop 
+qwen              sudoku     PASS 163.1s 10513 tok stop 
+qwen              flatten    PASS 155.1s 9398 tok stop 
+== qwen: 12/12 in 1100.5s
+qwen-abliterated  duration   PASS 162.4s 7477 tok stop 
+qwen-abliterated  intervals  PASS 11.5s 608 tok stop 
+qwen-abliterated  lru        PASS 16.3s 970 tok stop 
+qwen-abliterated  roman      PASS 165.1s 9505 tok stop 
+qwen-abliterated  calc       PASS 148.9s 9929 tok stop 
+qwen-abliterated  toposort   PASS 47.0s 2969 tok stop 
+qwen-abliterated  justify    PASS 107.2s 6671 tok stop 
+qwen-abliterated  minwindow  PASS 55.0s 3150 tok stop 
+qwen-abliterated  dijkstra   PASS 146.5s 8472 tok stop 
+qwen-abliterated  csvline    PASS 151.1s 9488 tok stop 
+qwen-abliterated  sudoku     PASS 159.8s 10719 tok stop 
+qwen-abliterated  flatten    PASS 145.3s 9471 tok stop 
+== qwen-abliterated: 12/12 in 1316.1s
+qwen-iq3          duration   PASS 86.7s 4898 tok stop 
+qwen-iq3          intervals  PASS 11.5s 883 tok stop 
+qwen-iq3          lru        PASS 20.7s 2041 tok stop 
+qwen-iq3          roman      PASS 75.9s 9453 tok stop 
+qwen-iq3          calc       PASS 17.7s 1950 tok stop 
+qwen-iq3          toposort   PASS 40.4s 3563 tok stop 
+qwen-iq3          justify    PASS 35.3s 3282 tok stop 
+qwen-iq3          minwindow  PASS 13.7s 1182 tok stop 
+qwen-iq3          dijkstra   PASS 59.3s 5517 tok stop 
+qwen-iq3          csvline    PASS 102.8s 9405 tok stop 
+qwen-iq3          sudoku     PASS 123.1s 9983 tok stop 
+qwen-iq3          flatten    PASS 116.2s 9584 tok stop 
+== qwen-iq3: 12/12 in 703.3s

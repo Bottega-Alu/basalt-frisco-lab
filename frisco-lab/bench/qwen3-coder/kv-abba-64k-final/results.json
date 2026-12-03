@@ -1,0 +1,106 @@
+[
+  {
+    "window": 65536,
+    "input_tokens": 65272,
+    "kv": "fp16",
+    "ready": "READY 65536 stop",
+    "engine_info": [
+      "INFO logit_bias=151936 context=65536 spec=0 mtp_max=0 lookup=0 engine=0.5.6",
+      "INFO eos_ids=151643,151645",
+      "INFO text_prompt=1",
+      "INFO commit=cf817a7cbf-dirty cpu_l3=0-15;16-31",
+      "INFO quant=unknown gpus=0000:01:00.0 expert_slots=1632 kv_mib=6144"
+    ],
+    "wall_s": 119.54033139999956,
+    "output_tokens": 256,
+    "prefill_s": 106.2649,
+    "prefill_tps": 614.2385679561172,
+    "decode_tps": 19.321483829578476,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 65272 106264.9 13249.5 length 0 0 0 83285 98304 0 0 0.0 65272 0 256",
+    "answer": "**Registry Codes:**\n\n1.  **Amber:** 62173\n2.  **Cedar:** 83419\n3.  **Violet:** 35728\n\n---\n\n**Basalt Memory and Inference: A Deep Dive**\n\nBasalt's memory management and inference engine are designed for efficiency, scalability, and adaptability across diverse hardware configurations and model architectures. The system intelligently allocates resources between GPU VRAM, system RAM, and disk storage, ensuring optimal performance for both short and long context tasks.\n\n**Memory Management Strategies**\n\nBasalt employs a tiered memory system to handle the vast parameter sets of modern language models. The primary memory tiers are:\n\n1.  **GPU VRAM:** This is the fastest memory, used for holding the dense weights of the model, the KV cache, and the drafter. It's the primary workspace for active inference.\n2.  **System RAM (Pinned):** Used for holding the resident experts (the most frequently accessed MoE experts) and prompt buffers. Pinned memory ensures fast access without the overhead of page faults.\n3.  **Disk (SSD):** When system RAM is insufficient, Basalt can offload less frequently accessed experts",
+    "peak_board_mib": 14697,
+    "placement": [
+      "basalt gemma4: expert cache: 34 of 128 experts per layer on the GPU (4.03 GiB), the rest come over the bus"
+    ]
+  },
+  {
+    "window": 65536,
+    "input_tokens": 65272,
+    "kv": "int8",
+    "ready": "READY 65536 stop",
+    "engine_info": [
+      "INFO logit_bias=151936 context=65536 spec=0 mtp_max=0 lookup=0 engine=0.5.6",
+      "INFO eos_ids=151643,151645",
+      "INFO text_prompt=1",
+      "INFO commit=cf817a7cbf-dirty cpu_l3=0-15;16-31",
+      "INFO quant=unknown gpus=0000:01:00.0 expert_slots=2832 kv_mib=3168"
+    ],
+    "wall_s": 126.18223040000885,
+    "output_tokens": 256,
+    "prefill_s": 115.2912,
+    "prefill_tps": 566.1490209139987,
+    "decode_tps": 23.53979696925114,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 65272 115291.2 10875.2 length 0 0 0 93131 98304 0 0 0.0 65272 0 256",
+    "answer": "**Registry Codes:**\n\n1.  **Amber:** 62173\n2.  **Cedar:** 83419\n3.  **Violet:** 35728\n\n---\n\n**Basalt Memory and Inference: A Deep Dive**\n\nBasalt's memory management and inference engine are designed for efficiency, scalability, and adaptability across diverse hardware configurations and model architectures. The system intelligently allocates resources between GPU VRAM, system RAM, and disk storage, ensuring optimal performance for both short and long context tasks.\n\n**Memory Management Strategies**\n\nBasalt employs a tiered memory system to handle the vast parameter sets of modern language models. The core strategy involves keeping frequently accessed components in high-speed memory while offloading less critical data to slower tiers.\n\n*   **GPU VRAM Tier:** This is the primary working memory for the model's weights, KV caches, and active computations. Basalt dynamically sizes this tier based on available GPU memory, the model's requirements, and user settings like `--vram-reserve-mib`. For models like Qwen3.8-27B, which can exceed a single GPU's capacity, Basalt supports a *layer split* mechanism, distributing the model's layers",
+    "peak_board_mib": 15027,
+    "placement": [
+      "basalt gemma4: expert cache: 59 of 128 experts per layer on the GPU (7.00 GiB), the rest come over the bus"
+    ]
+  },
+  {
+    "window": 65536,
+    "input_tokens": 65272,
+    "kv": "int8",
+    "ready": "READY 65536 stop",
+    "engine_info": [
+      "INFO logit_bias=151936 context=65536 spec=0 mtp_max=0 lookup=0 engine=0.5.6",
+      "INFO eos_ids=151643,151645",
+      "INFO text_prompt=1",
+      "INFO commit=cf817a7cbf-dirty cpu_l3=0-15;16-31",
+      "INFO quant=unknown gpus=0000:01:00.0 expert_slots=2832 kv_mib=3168"
+    ],
+    "wall_s": 125.55503679998219,
+    "output_tokens": 256,
+    "prefill_s": 114.7224,
+    "prefill_tps": 568.9560190512053,
+    "decode_tps": 23.66710734327475,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 65272 114722.4 10816.7 length 0 0 0 93131 98304 0 0 0.0 65272 0 256",
+    "answer": "**Registry Codes:**\n\n1.  **Amber:** 62173\n2.  **Cedar:** 83419\n3.  **Violet:** 35728\n\n---\n\n**Basalt Memory and Inference: A Deep Dive**\n\nBasalt's memory management and inference engine are designed for efficiency, scalability, and adaptability across diverse hardware configurations and model architectures. The system intelligently allocates resources between GPU VRAM, system RAM, and disk storage, ensuring optimal performance for both short and long context tasks.\n\n**Memory Management Strategies**\n\nBasalt employs a tiered memory system to handle the vast parameter sets of modern language models. The core strategy involves keeping frequently accessed components in high-speed memory while offloading less critical data to slower tiers.\n\n*   **GPU VRAM Tier:** This is the primary working memory for the model's weights, KV caches, and active computations. Basalt dynamically sizes this tier based on available GPU memory, the model's requirements, and user settings like `--vram-reserve-mib`. For models like Qwen3.8-27B, which can exceed a single GPU's capacity, Basalt supports a *layer split* mechanism, distributing the model's layers",
+    "peak_board_mib": 14856,
+    "placement": [
+      "basalt gemma4: expert cache: 59 of 128 experts per layer on the GPU (7.00 GiB), the rest come over the bus"
+    ]
+  },
+  {
+    "window": 65536,
+    "input_tokens": 65272,
+    "kv": "fp16",
+    "ready": "READY 65536 stop",
+    "engine_info": [
+      "INFO logit_bias=151936 context=65536 spec=0 mtp_max=0 lookup=0 engine=0.5.6",
+      "INFO eos_ids=151643,151645",
+      "INFO text_prompt=1",
+      "INFO commit=cf817a7cbf-dirty cpu_l3=0-15;16-31",
+      "INFO quant=unknown gpus=0000:01:00.0 expert_slots=1632 kv_mib=6144"
+    ],
+    "wall_s": 118.00632539999788,
+    "output_tokens": 256,
+    "prefill_s": 105.1958,
+    "prefill_tps": 620.481045821221,
+    "decode_tps": 20.03176913386073,
+    "codes_found": 3,
+    "correct_order": true,
+    "done": "DONE 256 65272 105195.8 12779.7 length 0 0 0 83285 98304 0 0 0.0 65272 0 256",
+    "answer": "**Registry Codes:**\n\n1.  **Amber:** 62173\n2.  **Cedar:** 83419\n3.  **Violet:** 35728\n\n---\n\n**Basalt Memory and Inference: A Deep Dive**\n\nBasalt's memory management and inference engine are designed for efficiency, scalability, and adaptability across diverse hardware configurations and model architectures. The system intelligently allocates resources between GPU VRAM, system RAM, and disk storage, ensuring optimal performance for both short and long context tasks.\n\n**Memory Management Strategies**\n\nBasalt employs a tiered memory system to handle the vast parameter sets of modern language models. The primary memory tiers are:\n\n1.  **GPU VRAM:** This is the fastest memory, used for holding the dense weights of the model, the KV cache, and the drafter. It's the primary workspace for active inference.\n2.  **System RAM (Pinned):** Used for holding the resident experts (the most frequently accessed MoE experts) and prompt buffers. Pinned memory ensures fast access without the overhead of page faults.\n3.  **Disk (SSD):** When system RAM is insufficient, Basalt can offload less frequently accessed experts",
+    "peak_board_mib": 15026,
+    "placement": [
+      "basalt gemma4: expert cache: 34 of 128 experts per layer on the GPU (4.03 GiB), the rest come over the bus"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+   ties resolved differently: 0
+chat: P=30 G=64 K=20 schema+argmax ok
+   ties resolved differently: 0
+tools: P=410 G=34 K=20 schema+argmax ok
+   markers: {'<tools>': True, '<function>': True, '<name>get_weather</name>': True, '<tool_call>': True, '<function=search_files>': False, '<tool_response>': False, '<|im_start|>assistant': True}
+   ties resolved differently: 0
+coding: P=42 G=64 K=20 schema+argmax ok
+   ties resolved differently: 0
+tools_result: P=477 G=22 K=20 schema+argmax ok
+   markers: {'<tools>': True, '<function>': True, '<name>get_weather</name>': True, '<tool_call>': True, '<function=search_files>': True, '<tool_response>': True, '<|im_start|>assistant': True}
+   ties resolved differently: 0
+bugfix: P=77 G=64 K=20 schema+argmax ok
+   ties resolved differently: 0
+chat_long: P=75 G=43 K=20 schema+argmax ok
+CHECK OK

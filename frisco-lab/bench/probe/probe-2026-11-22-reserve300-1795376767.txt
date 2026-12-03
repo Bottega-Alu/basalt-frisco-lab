@@ -1,0 +1,37 @@
+basalt-probe: starting the engine
+basalt-probe: engine: warning: only 0 MiB free once the slots are written (reserve 300 MiB); shrinking the expert cache
+basalt-probe: engine: warning: only 0 MiB free once the slots are written (reserve 300 MiB); shrinking the expert cache
+basalt-probe: loading 68.4 GiB
+basalt-probe: loading 46.9 / 68.4 GiB (68%)
+basalt-probe: loading weights 68.4 / 68.4 GiB done (15 s)
+basalt-probe: engine ready in 30 s
+basalt-probe: adaptive tier at the given swap count: PROBE end adapt every=1 swaps=96 decay=0.850 moved=0 peer_moved=0 kept=0 ms=0
+  cold conv   58.4 tok/s, 400 tokens
+  cold struct 77.6 tok/s, 400 tokens
+  cold prose  55.5 tok/s, 400 tokens
+  chunk share 0.60: 1985 ms (4127 tok/s) (warm-up)
+  chunk share 0.00: 2576 ms (3180 tok/s)
+  chunk share 1.00: 3115 ms (2630 tok/s)
+  chunk share 0.60: 2603 ms (3147 tok/s)
+  chunk share 0.45: 2270 ms (3609 tok/s)
+  chunk share 0.45: 1926 ms (4254 tok/s)
+  chunk share 0.60: 2213 ms (3702 tok/s)
+basalt-probe: prefill share: balance 0.45, +14.8% over 0.60
+  adapt 1/96/0.85: 62.7 tok/s (prose 60.5, struct 70.1; reset 139 ms, 1822 + 0 slots moved, 0 kept)
+  adapt 64/256/0.70: 52.3 tok/s (prose 57.6, struct 40.9; reset 189 ms, 2411 + 0 slots moved, 0 kept)
+  adapt 1/160/0.85: 65.0 tok/s (prose 62.0, struct 76.2; reset 131 ms, 1694 + 0 slots moved, 0 kept)
+  adapt 1/12/0.85: 59.7 tok/s (prose 64.1, struct 49.4; reset 178 ms, 2416 + 0 slots moved, 0 kept)
+  adapt 1/96/0.85: 62.8 tok/s (prose 61.1, struct 68.2; reset 140 ms, 1884 + 0 slots moved, 0 kept)
+basalt-probe: adapt test: 5 runs in 135.6 s
+basalt-probe: 185.5 s after READY
+basalt-probe
+  5080 825 GB/s | PCIe 45.9 GB/s | RAM 45 GB/s
+  experts 5080 2602 / RAM rest | KV int8 | ctx 64k
+  decode cold  prose 56 conv 58 struct 78 tok/s (measured)
+  adapt test  1/96/0.85 63 63 | 64/256/0.70 52 | 1/160/0.85 65 | 1/12/0.85 60 tok/s (band 3.0%)
+  suggested: --prefill-cpu-share 0.45 (prefill +15%)
+  suggested: --adapt-swaps 160 (adapt test +4%)
+  config: --resident-experts --vram-reserve-mib 300 --max-context 65536 --kv int8
+  wall  217.1 s
+
+  Measured on this machine. Hand-tuned settings can still beat these.

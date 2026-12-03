@@ -1,0 +1,8 @@
+up-fp8 rep0 ctx     48: prefill    399.0 tok/s, decode  306.6 tok/s (256 tok)
+up-fp8 rep0 ctx   2048: prefill  16869.9 tok/s, decode  331.5 tok/s (256 tok)
+up-fp8 rep0 ctx   8192: prefill  14872.9 tok/s, decode  284.9 tok/s (256 tok)
+up-fp8 rep0 ctx  16000: prefill  12708.5 tok/s, decode  211.6 tok/s (256 tok)
+up-fp8 rep1 ctx     48: prefill    406.8 tok/s, decode  494.9 tok/s (256 tok)
+up-fp8 rep1 ctx   2048: prefill  17152.4 tok/s, decode  406.1 tok/s (256 tok)
+up-fp8 rep1 ctx   8192: prefill  14827.1 tok/s, decode  235.6 tok/s (256 tok)
+up-fp8 rep1 ctx  16000: prefill  12675.3 tok/s, decode  253.9 tok/s (256 tok)

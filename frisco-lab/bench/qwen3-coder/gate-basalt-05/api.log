@@ -1,0 +1,13 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] qwen3-coder  ctx=2048 reserve=1024MiB spec=0
+[server] engine log: %USERPROFILE%\.cache\basalt\8733d32f0aac08df\engine.log
+[server] ready    http://127.0.0.1:58485/v1  openai+anthropic  stats http://127.0.0.1:58485/
+[server] planning weight allocation
+[server] placed   cuda0 1.6GiB 1.1s
+[server] placed   ram 15.2GiB 5.7s
+[server] warning: only 0 MiB of VRAM free, requests may stall; close other programs that use the GPU
+[server] loaded   16.7GiB 6.3s  cuda0=1.5GiB ram=15.2GiB
+[server] weights  loaded, ctx=2048 images=off
+[server] s1 done  pp=16/0c 0.1s  tg=64 119.2t/s  ttft=0.2s  end=length  hit=96.8%  pcie=0.0%
+[server] s1 done  pp=297/0c 0.2s  tg=34 81.2t/s  ttft=0.3s  end=stop  hit=91.1%  pcie=0.0%
+[server] model unloaded, the next request loads it

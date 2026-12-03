@@ -1,0 +1,51 @@
+{
+  "mode": "smoke",
+  "tokens": 4,
+  "top": 20,
+  "model_dir": "C:\\PROJECTS\\basalt\\models\\src\\qwen3-coder-30b-a3b-instruct",
+  "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.24.0",
+  "python": "3.11.9",
+  "threads": 16,
+  "model_class": "Qwen3MoeForCausalLM",
+  "load_s": 53.2,
+  "preflight": {
+    "architecture": "Qwen3MoeForCausalLM",
+    "shards": 16,
+    "weight_bytes": 61066575656,
+    "ram_available": 97907105792,
+    "config_sha256": "e2c8d8eea39471785cd93379d8b48241ad7dcda299013155dd02526e34a0de62",
+    "tokenizer_sha256": "19564a48c4f71a2a1b937cce34c737a1e662b171c5f5d7edf641a15cd896f07d",
+    "chat_template_sha256": "5a38bfa05833266240066aedc497decc9b00cc0d3e3b8cceea98cf530196ab06",
+    "num_hidden_layers": 48,
+    "num_experts": 128,
+    "vocab_size": 151936
+  },
+  "fixtures": {
+    "chat": {
+      "prompt_tokens": 30,
+      "gen_tokens": 4,
+      "prompt_sha256": "13901f57b55edf357c62be6ccf426662dd2b032c9323b63fe15704ea1c556e57",
+      "forward_vs_step0_max_abs": 0.03125,
+      "seconds": 3.5,
+      "text": "Una cache LRU"
+    },
+    "tools": {
+      "prompt_tokens": 410,
+      "gen_tokens": 4,
+      "prompt_sha256": "8cea63ae13ae072dc4f57176c8f210094afc3d1ff48ceb6599e6302068936a8a",
+      "forward_vs_step0_max_abs": 0.03125,
+      "seconds": 7.7,
+      "text": "<tool_call>\n<function"
+    },
+    "coding": {
+      "prompt_tokens": 42,
+      "gen_tokens": 4,
+      "prompt_sha256": "172fc4ce27bf28e4fd3bbf3797816ea05428af104226cccad541d9adeec442b2",
+      "forward_vs_step0_max_abs": 0.03125,
+      "seconds": 3.6,
+      "text": "```python\ndef"
+    }
+  }
+}
