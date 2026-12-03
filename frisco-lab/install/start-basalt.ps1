@@ -13,6 +13,10 @@ $key = & $py -I -c "import keyring; k = keyring.get_password('basalt', 'api-key'
 if (-not $key) {
     Write-Error "API key assente nel Credential Manager (servizio 'basalt', utente 'api-key'): rifiuto di servire la rete senza chiave"; exit 3
 }
+# la chiave passa al server per ambiente, non per argomento: niente chiave nelle command line (serve/server.py la toglie
+# dall'ambiente appena letta, gli engine non la ereditano)
+$env:BASALT_API_KEY = $key
+Remove-Variable key
 $env:PATH = "$cuda;$env:PATH"
 Set-Location $root
 # Privacy: gli embedding delle immagini restano in %TEMP%\basalt-vision-* se il server muore senza uscita pulita
@@ -22,7 +26,7 @@ Get-ChildItem $env:TEMP -Directory -Filter 'basalt-vision-*' -ErrorAction Silent
 # Log in append con timestamp per riga (statistiche: ops\stats\serve_stats.py); un marker per ogni avvio.
 $log = Join-Path $root 'ops\run\serve.log'
 "===== start $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') =====" | Add-Content -Path $log -Encoding utf8
-& (Join-Path $root 'bin\basalt.exe') serve --config (Join-Path $root 'basalt_config.json') --python $py --api-key $key @args 2>&1 |
+& (Join-Path $root 'bin\basalt.exe') serve --config (Join-Path $root 'basalt_config.json') --python $py @args 2>&1 |
     ForEach-Object { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $_" } |
     Tee-Object -FilePath $log -Append
 exit $LASTEXITCODE

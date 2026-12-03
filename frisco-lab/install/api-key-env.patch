@@ -1,0 +1,19 @@
+diff --git a/serve/server.py b/serve/server.py
+index b6a8b09..fbd7b94 100644
+--- a/serve/server.py
++++ b/serve/server.py
+@@ -437,6 +437,14 @@ def main() -> int:
+     if a.max_payload_mib < 1:
+         fail(f"--max-payload-mib {a.max_payload_mib} must be at least 1")
+     svc.max_payload = a.max_payload_mib << 20
++    # BASALT_API_KEY: the key from the environment when no --api-key / --api-key-file is given, so it never shows on a
++    # command line (process lists, tools, logs). Taken out of the environment at once: the engines do not inherit it.
++    env_key = os.environ.pop("BASALT_API_KEY", None)
++    if env_key is not None and not a.api_key and not a.api_key_file:
++        if not env_key.strip():
++            print("[server] error: BASALT_API_KEY is empty (set a key, or unset it)", file=sys.stderr)
++            return 2
++        a.api_key = env_key
+     if a.api_key_file:
+         if a.api_key:
+             print("[server] error: give --api-key or --api-key-file, not both", file=sys.stderr)

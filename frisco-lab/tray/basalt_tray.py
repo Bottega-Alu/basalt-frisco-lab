@@ -99,14 +99,20 @@ class Api:
             self._key = keyring.get_password("basalt", "api-key") or ""
         return self._key
 
-    def _req(self, path: str, body: dict | None = None, auth: bool = True, timeout: float = 3.0):
+    def _req(self, path: str, body: dict | None = None, auth: bool = True, timeout: float = 3.0, retry: bool = True):
         headers = {"Content-Type": "application/json"}
         if auth and self.key():
             headers["Authorization"] = "Bearer " + self.key()
         req = urllib.request.Request(self.url + path, data=json.dumps(body).encode() if body is not None else None,
                                      method="POST" if body is not None else "GET", headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.load(r)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 401 and auth and retry:    # the key was rotated: read it again from the Credential Manager, once
+                self._key = None
+                return self._req(path, body, auth, timeout, retry=False)
+            raise
 
     def health(self):
         return self._req("/health", auth=False)
