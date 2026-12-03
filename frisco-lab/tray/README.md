@@ -38,7 +38,8 @@ One instance only (a named mutex): starting it twice keeps one icon.
 ```
 
 The API key comes from the Windows Credential Manager at run time (keyring service `basalt`, user `api-key`, the same
-entry `start-basalt.ps1` reads). It is never written or shown. `/health` needs no key; `/status`, `/v1/models`,
+entry `start-basalt.ps1` reads). It is never written or shown. After a `401` the tray reads it again, once, so a
+rotated key needs no tray restart (0.1.1). `/health` needs no key; `/status`, `/v1/models`,
 `/v1/load` and `/v1/unload` use it.
 
 ## Run and build
@@ -57,4 +58,5 @@ Start it with Windows: put a shortcut to `BasaltTray.exe` in `shell:startup`.
 - Stop → start with the tray's own functions: stop 14 s, 4 processes ended, none left; start: the server answered
   after 16 s, 5 processes, all without a window; then `qwen-abliterated` loaded again.
 - The exe's PE subsystem is 2 (GUI); a second launch exits at once.
+- 0.1.1: with a wrong key cached, `/v1/models` answered with the five aliases (401, key read again, 200).
 - Not tested: clicking the menu entries by hand (the functions behind them were tested as above).

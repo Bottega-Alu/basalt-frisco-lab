@@ -5,7 +5,7 @@ release-style tree (`bin/`, `serve/`, `tools/`, `data/`, `models/`, `basalt_conf
 is refreshed by copying build outputs into it.
 
 State since 2026-11-30 08:10: upstream `jesdga95/basalt` main **0d6524cd** (built with `BASALT_MODELS=all`,
-`bin/basalt.exe` sha256 `e26d53f2…`) + upstream `serve/` with the local [norms patch](norms.patch) re-applied.
+`bin/basalt.exe` sha256 `e26d53f2…`) + upstream `serve/` with the local [norms patch](norms.patch) and [API key patch](api-key-env.patch) re-applied.
 
 ## Files in this folder
 
@@ -16,6 +16,7 @@ State since 2026-11-30 08:10: upstream `jesdga95/basalt` main **0d6524cd** (buil
 | `build.cmd` | builds Basalt from source with MSVC + CUDA from pip wheels, no admin rights, no system CUDA Toolkit. |
 | `implib.cmd` | generates `cublas.lib` / `cublasLt.lib` import libraries from the wheel DLLs (the wheel ships only DLLs). |
 | `norms.patch` | unified diff of the local serve changes against pristine upstream 0d6524cd `serve/`. |
+| `api-key-env.patch` | `serve/server.py`: the key from `BASALT_API_KEY` when no `--api-key` is given (section 6). |
 
 ## 1. Runtime prerequisites
 
@@ -25,7 +26,8 @@ State since 2026-11-30 08:10: upstream `jesdga95/basalt` main **0d6524cd** (buil
   `.venv\Lib\site-packages\nvidia\cu13\bin\x86_64`. Without that folder on `PATH`, `basalt.exe` exits with code 53
   and **no output**. `start-basalt.ps1` prepends it.
 - API key in Windows Credential Manager, service `basalt`, user `api-key` (read via `keyring`). The start script
-  refuses to serve the network without it (exit 3). The key is never written to a file.
+  refuses to serve the network without it (exit 3). The key is never written to a file, and never on a command
+  line: the script hands it over in `BASALT_API_KEY` (section 6).
 - Windows firewall: inbound TCP 8080 allowed only from the NAS that runs Open WebUI (see [../nas/](../nas/README.md)).
 - For large Hugging Face downloads use the venv's `hf.exe` (it has `hf_xet`), not a system `hf`.
 
@@ -122,3 +124,35 @@ The test env var `BASALT_NORMS_HISTORY` keeps the mock engine out of the real hi
 Verification of the patch file (2026-12-03): applied with `git apply` to `git archive 0d6524cd serve` and compared
 with `diff -r` against the installed `C:\PROJECTS\basalt\serve` → identical (exit 0). The installed serve and the
 staging copy `.work/install-upstream/serve` are also identical (`diff -rq`, no output besides `__pycache__`).
+
+## 6. The API key patch and key rotation
+
+Upstream takes the key only as `--api-key <key>` or `--api-key-file <file>`. The first puts it on the command line
+of `basalt.exe serve` and of `python -m serve.server`, where any process listing (Task Manager, `Get-CimInstance
+Win32_Process`, monitoring tools, crash reports) shows it; the second puts it in a file, which this install avoids.
+
+`api-key-env.patch` (8 lines in `serve/server.py`, applies to pristine 0d6524cd): with neither flag given, the
+server takes the key from `BASALT_API_KEY` and removes it from its own environment at once, so the engine processes
+it starts do not inherit it. An empty `BASALT_API_KEY` is refused (exit 2), as an empty `--api-key` already is.
+`start-basalt.ps1` reads the key from the Credential Manager and sets `$env:BASALT_API_KEY` instead of passing
+`--api-key`. The parents (the start shell, `basalt.exe serve`, the venv's `python.exe` launcher) still hold it in
+their environment, which only the same Windows user can read, the same as the command line before.
+
+Verified 2026-12-03 on the live install: new key `200`, old key `401`, no key `401` on `/v1/models`, locally and
+from inside the Open WebUI container; no process command line contains the key; `serve.server`'s environment has
+no `BASALT_API_KEY`. Tests `test_security test_server test_lifecycle test_config` on the upstream tree with the
+patch: the same failures as pristine upstream on Windows (2, `test_a_missing_engine_binary_is_a_503_with_the_reason`).
+
+Rotating the key (2026-12-03, `bsk-` + 32 random bytes urlsafe):
+
+1. new key into the Credential Manager (`keyring.set_password("basalt", "api-key", ...)`), the old one kept
+   under `api-key-prev` until the end, for a rollback;
+2. restart the server (Basalt Tray: Ferma, Avvia);
+3. the Open WebUI connection: [../nas/rotate_connection_key.py](../nas/rotate_connection_key.py), inside the
+   container, keys over ssh stdin, never on a command line or in the output;
+4. check new `200` / old `401`, then delete `api-key-prev`.
+
+Basalt Tray reads the key again by itself after a `401` (from 0.1.1), so it needs no restart.
+Gotcha: a key written from Windows Python's stdout in text mode ends in `
+`; strip it on the reading side,
+or the connection stores the key with a trailing `` and every request fails.
