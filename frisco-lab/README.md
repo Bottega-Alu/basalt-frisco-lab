@@ -24,6 +24,8 @@ evidence, not engine code.
   wheels), `bin/basalt.exe` sha256 `e26d53f2…`.
 - Server: upstream `serve/` with one local patch, [install/norms.patch](install/norms.patch) (speed-vs-norm and
   context fields in each response; short form for Open WebUI).
+- Lazy start (`server.lazy: true`, since 2026-12-03): the server comes up with no model in memory; the first request
+  (or the tray's *Carica modello*) loads one. Without it the router preloads its first alias at every start.
 - Router aliases ([install/basalt_config.json](install/basalt_config.json)):
 
 | Alias | Pack | Context / KV | Typical decode (API) |
